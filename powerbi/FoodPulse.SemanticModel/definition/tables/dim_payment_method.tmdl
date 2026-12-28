@@ -1,0 +1,57 @@
+table dim_payment_method
+	lineageTag: 1abbe4e4-17fc-5912-9eaf-6010321f4340
+
+	column payment_method_sk
+		dataType: int64
+		isHidden
+		isKey
+		lineageTag: d0667010-348d-578b-a6d7-554402b7dd51
+		summarizeBy: none
+		sourceColumn: payment_method_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column method_code
+		dataType: string
+		lineageTag: 5905f720-ae42-5010-aa51-75be9b1b6c82
+		summarizeBy: none
+		sourceColumn: method_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column method_group
+		dataType: string
+		lineageTag: 66232f32-6654-5e6b-be87-c5b6d397b6a4
+		summarizeBy: none
+		sourceColumn: method_group
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_digital_payment
+		dataType: boolean
+		lineageTag: 6ba57064-30d2-5084-8764-bd0d27ae8edd
+		summarizeBy: none
+		sourceColumn: is_digital_payment
+
+		annotation SummarizationSetBy = Automatic
+
+	column _loaded_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: d96663b3-2371-4e0b-8e44-e3b5acc21ec9
+		summarizeBy: none
+		sourceColumn: _loaded_at
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_payment_method = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "foodpulse"),
+				    Nav = Source{[Schema="analytics", Item="dim_payment_method"]}[Data]
+				in
+				    Nav
+
+	annotation PBI_ResultType = Table
+

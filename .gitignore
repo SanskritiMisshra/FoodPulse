@@ -1,0 +1,47 @@
+# Local environment secrets (NEVER commit .env; commit only .env.example)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+kaggle.json
+access_token
+
+# Immutable raw, interim, and processed datasets & archives
+data/raw/
+data/interim/
+data/processed/
+*.zip
+
+# PostgreSQL local data cluster, logs, and database dumps/backups
+pgdata/
+pg_logs/
+backups/
+*.dump
+*.bak
+*.log
+
+# Power BI local caches & pre-redesign local backups
+# NOTE: Preserves powerbi/FoodPulse.pbip, TMDL semantic model, and PBIR v2.0 report definitions!
+**/.pbi/
+*.abf
+reports/phase_5/backups/
+
+# Python virtual environments, caches, and build artifacts
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+*.egg-info/
+dist/
+build/
+
+# OS, editor, and Microsoft Office temporary lock files
+~$*
+.tmp/
+*.tmp
+.DS_Store
+Thumbs.db
+desktop.ini

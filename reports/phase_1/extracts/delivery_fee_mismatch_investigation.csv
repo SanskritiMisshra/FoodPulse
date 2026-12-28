@@ -1,0 +1,16 @@
+zone_id,zone_name,zone_delivery_fee,delivery_fee,branch_name,delivery_orders,min_subtotal_bdt,median_subtotal_bdt,max_subtotal_bdt,sum_billed_delivery_fee_bdt,zone_ref_implied_fee_bdt,fee_diff_billed_minus_zone_ref_bdt,matches_zone_fee
+1,Dhanmondi / Mohammadpur Area,50.0,50.0,Banani Branch,35566,150.0,1040.0,3270.0,1778300.0,1778300.0,0.0,True
+1,Dhanmondi / Mohammadpur Area,50.0,50.0,Dhanmondi Branch,35685,150.0,1040.0,3240.0,1784250.0,1784250.0,0.0,True
+1,Dhanmondi / Mohammadpur Area,50.0,50.0,Gulshan Branch,35347,150.0,1030.0,3090.0,1767350.0,1767350.0,0.0,True
+2,Gulshan / Banani Area,60.0,60.0,Banani Branch,35051,150.0,1040.0,3240.0,2103060.0,2103060.0,0.0,True
+2,Gulshan / Banani Area,60.0,60.0,Dhanmondi Branch,35413,150.0,1030.0,3090.0,2124780.0,2124780.0,0.0,True
+2,Gulshan / Banani Area,60.0,60.0,Gulshan Branch,34965,150.0,1040.0,3180.0,2097900.0,2097900.0,0.0,True
+3,Mirpur / Shyamoli Area,80.0,60.0,Banani Branch,36361,150.0,1040.0,3120.0,2181660.0,2908880.0,-727220.0,False
+3,Mirpur / Shyamoli Area,80.0,60.0,Dhanmondi Branch,36483,150.0,1040.0,3210.0,2188980.0,2918640.0,-729660.0,False
+3,Mirpur / Shyamoli Area,80.0,60.0,Gulshan Branch,36636,150.0,1040.0,3210.0,2198160.0,2930880.0,-732720.0,False
+4,Uttara / Airport Area,100.0,60.0,Banani Branch,38999,150.0,1040.0,3180.0,2339940.0,3899900.0,-1559960.0,False
+4,Uttara / Airport Area,100.0,60.0,Dhanmondi Branch,38906,150.0,1050.0,3120.0,2334360.0,3890600.0,-1556240.0,False
+4,Uttara / Airport Area,100.0,60.0,Gulshan Branch,39066,150.0,1040.0,3090.0,2343960.0,3906600.0,-1562640.0,False
+5,Motijheel / Old Dhaka Area,70.0,60.0,Banani Branch,37170,150.0,1050.0,3090.0,2230200.0,2601900.0,-371700.0,False
+5,Motijheel / Old Dhaka Area,70.0,60.0,Dhanmondi Branch,37289,150.0,1040.0,3180.0,2237340.0,2610230.0,-372890.0,False
+5,Motijheel / Old Dhaka Area,70.0,60.0,Gulshan Branch,37296,150.0,1030.0,3150.0,2237760.0,2610720.0,-372960.0,False

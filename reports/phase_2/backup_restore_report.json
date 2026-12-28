@@ -1,0 +1,16 @@
+{
+  "backup_file": "D:\\FoodPulse\\backups\\foodpulse_phase2_20261228_030737.dump",
+  "backup_size_bytes": 188930538,
+  "backup_size_mib": 180.18,
+  "backup_duration_sec": 95.56,
+  "restore_test_db": "foodpulse_restore_test",
+  "restore_duration_sec": 120.4,
+  "restored_table_count": 44,
+  "restored_total_rows": 14486962,
+  "restored_validated_constraints": 127,
+  "restored_completed_orders": 999950,
+  "restored_net_merchandise_revenue_bdt": "1062487854.00",
+  "restored_gross_billed_bdt": "1147560246.47",
+  "scratch_db_cleaned_up": true,
+  "restore_verification_passed": true
+}

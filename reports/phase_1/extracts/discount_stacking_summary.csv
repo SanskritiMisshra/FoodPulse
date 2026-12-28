@@ -1,0 +1,5 @@
+discount_tier,completed_orders,gross_item_value_bdt,item_discounts_bdt,coupon_discounts_bdt,net_merch_revenue_bdt,gross_billed_bdt,order_share_pct,avg_gross_item_bdt,avg_net_merch_bdt,effective_discount_rate_pct
+Both Item + Coupon Discount,287784,376465100.0,20835740.0,19898726.0,335730634.0,361694298.97,28.78,1308.15,1166.61,10.82
+Coupon Discount Only,98724,77808720.0,0.0,6567340.0,71241380.0,77966785.5,9.87,788.14,721.62,8.44
+Item Discount Only,448410,567427510.0,31537990.0,0.0,535889520.0,576994606.0,44.84,1265.42,1195.09,5.56
+No Discount,165032,119626320.0,0.0,0.0,119626320.0,130904556.0,16.5,724.87,724.87,0.0

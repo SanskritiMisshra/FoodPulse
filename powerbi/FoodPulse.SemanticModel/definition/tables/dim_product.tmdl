@@ -1,0 +1,119 @@
+table dim_product
+	lineageTag: f0b0ff26-3f92-5dc4-bdbc-db60315486e7
+
+	column product_sk
+		dataType: int64
+		isHidden
+		isKey
+		lineageTag: bac1e8b9-a832-5d6e-8893-b2f205087cf0
+		summarizeBy: none
+		sourceColumn: product_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column category_sk
+		dataType: int64
+		isHidden
+		lineageTag: 0d08ef2c-fc9f-5ad6-8a96-3b098ece8d5e
+		summarizeBy: none
+		sourceColumn: category_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column category_name
+		dataType: string
+		isHidden
+		lineageTag: 6ec6ae11-7625-5bf0-8c52-49e75c01d86b
+		summarizeBy: none
+		sourceColumn: category_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_name
+		dataType: string
+		lineageTag: bf71a9ee-021e-5b39-b9bc-213a10f3a366
+		summarizeBy: none
+		sourceColumn: product_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column catalog_price_bdt
+		dataType: double
+		formatString: "৳"#,0.00;-"৳"#,0.00;"৳"0.00
+		lineageTag: 5b48fbde-8f88-5c57-ab71-5053add1bde9
+		summarizeBy: sum
+		sourceColumn: catalog_price_bdt
+
+		annotation SummarizationSetBy = Automatic
+
+	column discounted_price_bdt
+		dataType: double
+		formatString: "৳"#,0.00;-"৳"#,0.00;"৳"0.00
+		lineageTag: 4d1e81a5-af12-58d4-a643-c2a02537b0c3
+		summarizeBy: sum
+		sourceColumn: discounted_price_bdt
+
+		annotation SummarizationSetBy = Automatic
+
+	column has_catalog_discount
+		dataType: boolean
+		lineageTag: feccb27a-8ad9-524d-ba1d-e6010a443b10
+		summarizeBy: none
+		sourceColumn: has_catalog_discount
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_seasonal
+		dataType: boolean
+		lineageTag: 22f621fa-f886-5d1f-982d-4bc9c6c1675c
+		summarizeBy: none
+		sourceColumn: is_seasonal
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_available
+		dataType: boolean
+		lineageTag: 889eb827-43ca-55cc-8cba-bed2f064661d
+		summarizeBy: none
+		sourceColumn: is_available
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_bk
+		dataType: int64
+		formatString: 0
+		lineageTag: b1fd6f2c-8c46-41b3-8087-3636231e5241
+		summarizeBy: sum
+		sourceColumn: product_bk
+
+		annotation SummarizationSetBy = Automatic
+
+	column category_display_order
+		dataType: int64
+		formatString: 0
+		lineageTag: 40c257d4-7d36-437a-aa6c-5adfdc4913fc
+		summarizeBy: sum
+		sourceColumn: category_display_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column _loaded_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 81ddd0a5-93e9-4024-89ec-9f483d2798c5
+		summarizeBy: none
+		sourceColumn: _loaded_at
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_product = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "foodpulse"),
+				    Nav = Source{[Schema="analytics", Item="dim_product"]}[Data]
+				in
+				    Nav
+
+	annotation PBI_ResultType = Table
+

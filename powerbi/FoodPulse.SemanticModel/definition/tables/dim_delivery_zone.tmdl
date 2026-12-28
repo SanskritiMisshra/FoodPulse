@@ -1,0 +1,93 @@
+table dim_delivery_zone
+	lineageTag: c0cfb266-0fc8-58d8-ada2-21b428d65581
+
+	column zone_sk
+		dataType: int64
+		isHidden
+		isKey
+		lineageTag: f3686d7a-77ee-5370-ad74-18984ead1fdf
+		summarizeBy: none
+		sourceColumn: zone_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column zone_name
+		dataType: string
+		lineageTag: cf6cc552-68ef-5420-977f-7dcfc8aeb84d
+		summarizeBy: none
+		sourceColumn: zone_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column standard_delivery_fee_bdt
+		dataType: double
+		formatString: "৳"#,0.00;-"৳"#,0.00;"৳"0.00
+		lineageTag: 93fd8f99-e309-58db-8807-a794c19d7d67
+		summarizeBy: none
+		sourceColumn: standard_delivery_fee_bdt
+
+		annotation SummarizationSetBy = Automatic
+
+	column min_order_amount_bdt
+		dataType: double
+		formatString: "৳"#,0.00;-"৳"#,0.00;"৳"0.00
+		lineageTag: 5c094482-bd4f-53cf-80b9-fbfb7a8410a6
+		summarizeBy: none
+		sourceColumn: min_order_amount_bdt
+
+		annotation SummarizationSetBy = Automatic
+
+	column zone_estimated_minutes_ref
+		dataType: int64
+		lineageTag: d93a6064-8487-5eb9-950c-5f6fd49e57ca
+		summarizeBy: none
+		sourceColumn: zone_estimated_minutes_ref
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_active
+		dataType: boolean
+		lineageTag: 736e99fa-7799-5a34-9c6b-da75f3bd8656
+		summarizeBy: none
+		sourceColumn: is_active
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_unknown_sentinel
+		dataType: boolean
+		isHidden
+		lineageTag: 75f41df4-a2e3-5493-b31c-203fca6cb140
+		summarizeBy: none
+		sourceColumn: is_unknown_sentinel
+
+		annotation SummarizationSetBy = Automatic
+
+	column zone_bk
+		dataType: int64
+		formatString: 0
+		lineageTag: ccff44d4-633c-4fe3-8226-5870c7bb3e0d
+		summarizeBy: none
+		sourceColumn: zone_bk
+
+		annotation SummarizationSetBy = Automatic
+
+	column _loaded_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 67128f26-8cd3-4a63-8a68-632981d63e1f
+		summarizeBy: none
+		sourceColumn: _loaded_at
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_delivery_zone = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "foodpulse"),
+				    Nav = Source{[Schema="analytics", Item="dim_delivery_zone"]}[Data]
+				in
+				    Nav
+
+	annotation PBI_ResultType = Table
+

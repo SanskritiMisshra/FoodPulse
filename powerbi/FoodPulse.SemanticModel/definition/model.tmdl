@@ -1,0 +1,33 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["dim_date", "dim_restaurant", "dim_branch", "dim_customer", "dim_category", "dim_product", "dim_payment_method", "dim_coupon", "dim_delivery_zone", "fact_order", "fact_order_item", "fact_payment", "fact_review", "_Measures", "_WaterfallStep"]
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table dim_date
+ref table dim_restaurant
+ref table dim_branch
+ref table dim_customer
+ref table dim_category
+ref table dim_product
+ref table dim_payment_method
+ref table dim_coupon
+ref table dim_delivery_zone
+ref table fact_order
+ref table fact_order_item
+ref table fact_payment
+ref table fact_review
+ref table _Measures
+ref table _WaterfallStep
+
+ref cultureInfo en-US
+

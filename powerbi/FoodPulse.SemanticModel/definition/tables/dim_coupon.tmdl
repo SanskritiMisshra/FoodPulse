@@ -1,0 +1,140 @@
+table dim_coupon
+	lineageTag: 0e33b047-a8b5-526d-ad5e-4d79c1a40691
+
+	column coupon_sk
+		dataType: int64
+		isHidden
+		isKey
+		lineageTag: b8c4f401-900a-570a-9860-95e1074df0db
+		summarizeBy: none
+		sourceColumn: coupon_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column coupon_code
+		dataType: string
+		lineageTag: 21ce3e86-b6eb-574c-bfd3-df58f8fc7d5f
+		summarizeBy: none
+		sourceColumn: coupon_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column title
+		dataType: string
+		lineageTag: a36c5a8c-4bd3-5619-8170-74a3c25abec4
+		summarizeBy: none
+		sourceColumn: title
+
+		annotation SummarizationSetBy = Automatic
+
+	column discount_type
+		dataType: string
+		lineageTag: e67539c9-5315-52f5-a132-1a92bf145c91
+		summarizeBy: none
+		sourceColumn: discount_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column discount_value_bdt
+		dataType: double
+		formatString: "৳"#,0.00;-"৳"#,0.00;"৳"0.00
+		lineageTag: 702edaeb-ffd7-55bc-b9c7-7c0deacf385b
+		summarizeBy: none
+		sourceColumn: discount_value_bdt
+
+		annotation SummarizationSetBy = Automatic
+
+	column min_order_amount_bdt
+		dataType: double
+		formatString: "৳"#,0.00;-"৳"#,0.00;"৳"0.00
+		lineageTag: 9bafa161-8b9e-540d-84e5-832335b3f53a
+		summarizeBy: none
+		sourceColumn: min_order_amount_bdt
+
+		annotation SummarizationSetBy = Automatic
+
+	column max_discount_bdt
+		dataType: double
+		formatString: "৳"#,0.00;-"৳"#,0.00;"৳"0.00
+		lineageTag: a8f37236-403c-555e-b5b5-42c1bbea6778
+		summarizeBy: none
+		sourceColumn: max_discount_bdt
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_active
+		dataType: boolean
+		lineageTag: 45e20edd-fd40-54a7-9883-8ba55dec872e
+		summarizeBy: none
+		sourceColumn: is_active
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_freedel_coupon
+		dataType: boolean
+		lineageTag: e3db0482-14dc-53b0-a99d-ebd5dd85fabb
+		summarizeBy: none
+		sourceColumn: is_freedel_coupon
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_unknown_sentinel
+		dataType: boolean
+		isHidden
+		lineageTag: 06d690ba-73ef-5a20-892b-98a34269f225
+		summarizeBy: none
+		sourceColumn: is_unknown_sentinel
+
+		annotation SummarizationSetBy = Automatic
+
+	column coupon_bk
+		dataType: int64
+		formatString: 0
+		lineageTag: 50d84c47-127c-428e-9019-4727211febfe
+		summarizeBy: none
+		sourceColumn: coupon_bk
+
+		annotation SummarizationSetBy = Automatic
+
+	column start_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: cbd6e42b-6091-4e36-a1dc-c7718316c993
+		summarizeBy: none
+		sourceColumn: start_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column end_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 604ed534-eac3-424e-83d1-7b78fcd0adc5
+		summarizeBy: none
+		sourceColumn: end_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column _loaded_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 7f39c98d-8e1a-43df-9166-a66702ca65d8
+		summarizeBy: none
+		sourceColumn: _loaded_at
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_coupon = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "foodpulse"),
+				    Nav = Source{[Schema="analytics", Item="dim_coupon"]}[Data]
+				in
+				    Nav
+
+	annotation PBI_ResultType = Table
+

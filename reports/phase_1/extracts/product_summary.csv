@@ -1,0 +1,21 @@
+product_id,product_name,category_name,price,discounted_price,is_seasonal,order_lines,units_sold,gross_item_value_bdt,item_discounts_bdt,net_item_subtotal_bdt,item_discount_rate_pct,revenue_share_pct
+20,Caesar Salad with Chicken,Healthy Snacks,320.0,290.0,False,124756,249253,79760960.0,7477590.0,72283370.0,9.38,6.64
+18,Club Sandwich Deluxe,Healthy Snacks,300.0,280.0,False,124952,249532,74859600.0,4990640.0,69868960.0,6.67,6.42
+6,Berry Blast Smoothie,Smoothies,300.0,270.0,False,124771,249842,74952600.0,7495260.0,67457340.0,10.0,6.19
+8,Green Detox Smoothie,Smoothies,260.0,,False,125141,249829,64955540.0,0.0,64955540.0,0.0,5.96
+17,Grilled Chicken Sandwich,Healthy Snacks,250.0,,False,125239,250943,62735750.0,0.0,62735750.0,0.0,5.76
+7,Tropical Mango Smoothie,Smoothies,250.0,,True,125342,250608,62652000.0,0.0,62652000.0,0.0,5.75
+5,Avocado Banana Energy,Smoothies,280.0,250.0,False,125001,249728,69923840.0,7491840.0,62432000.0,10.71,5.73
+11,Strawberry Cream Shake,Milkshakes,240.0,,False,124562,248852,59724480.0,0.0,59724480.0,0.0,5.48
+12,Oreo Crunch Shake,Milkshakes,250.0,230.0,False,124697,249373,62343250.0,4987460.0,57355790.0,8.0,5.27
+16,Pina Colada Mocktail,Mocktails,220.0,,False,125353,250775,55170500.0,0.0,55170500.0,0.0,5.07
+9,Classic Chocolate Shake,Milkshakes,220.0,,False,124833,249662,54925640.0,0.0,54925640.0,0.0,5.04
+4,Green Apple Delight,Fresh Juices,220.0,,False,124778,249605,54913100.0,0.0,54913100.0,0.0,5.04
+19,Exotic Fruit Bowl,Healthy Snacks,200.0,,True,125084,249999,49999800.0,0.0,49999800.0,0.0,4.59
+15,Sunrise Citrus Fizz,Mocktails,190.0,,False,124934,249893,47479670.0,0.0,47479670.0,0.0,4.36
+3,Orange Citrus Detox,Fresh Juices,200.0,180.0,False,124404,249003,49800600.0,4980060.0,44820540.0,10.0,4.12
+10,Vanilla Bean Milkshake,Milkshakes,200.0,180.0,False,124258,248403,49680600.0,4968060.0,44712540.0,10.0,4.11
+13,Virgin Mojito,Mocktails,160.0,,False,125302,250099,40015840.0,0.0,40015840.0,0.0,3.67
+14,Blue Lagoon Mocktail,Mocktails,180.0,160.0,False,124966,249794,44962920.0,4995880.0,39967040.0,11.11,3.67
+1,Pure Mango Splash,Fresh Juices,180.0,160.0,True,124864,249347,44882460.0,4986940.0,39895520.0,11.11,3.66
+2,Watermelon Cooler,Fresh Juices,150.0,,True,125299,250590,37588500.0,0.0,37588500.0,0.0,3.45

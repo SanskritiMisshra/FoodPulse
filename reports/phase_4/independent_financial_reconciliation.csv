@@ -1,0 +1,21 @@
+metric,scope,staging_value,analytics_value,variance,status,notes
+all_orders_count,All orders,1000000,1000000,0,PASS,Exact row count match
+completed_orders_count,Completed orders,999950,999950,0,PASS,Authoritative order_status='completed'
+incomplete_in_flight_orders_count,In-flight non-completed orders,40,40,0,PASS,Includes 6 dine_in+out_for_delivery flagged rows
+cancelled_orders_count,Cancelled orders,10,10,0,PASS,All 10 cancelled orders refunded
+completed_gross_item_value_bdt,Completed orders,1141327650.00,1141327650.00,0.00,PASS,Matches both fact_order and fact_order_item
+completed_item_discounts_bdt,Completed orders,52373730.00,52373730.00,0.00,PASS,Already deducted from gross_item_value into subtotal
+all_item_discounts_bdt,All orders,52376310.00,52376310.00,0.00,PASS,Exact match across all 1M orders
+completed_order_subtotal_bdt,Completed orders,1088953920.00,1088953920.00,0.00,PASS,gross_item_value - item_discounts
+completed_coupon_discounts_bdt,Completed orders,26466066.00,26466066.00,0.00,PASS,Includes FREEDEL 50 BDT fixed discount (delivery + dine_in)
+all_coupon_discounts_bdt,All orders,26467393.50,26467393.50,0.00,PASS,Exact match across all 1M orders
+completed_net_merchandise_revenue_bdt,Completed orders,1062487854.00,1062487854.00,0.00,PASS,subtotal - coupon_discounts (primary food/beverage revenue)
+completed_delivery_fees_bdt,Completed orders,31948000.00,31948000.00,0.00,PASS,Separate from FREEDEL coupon discounts; 60 BDT cap in Zones 3-5
+completed_net_operating_revenue_bdt,Completed orders,1094435854.00,1094435854.00,0.00,PASS,net_merchandise_revenue + delivery_fees
+completed_stored_vat_bdt,Completed orders,53124392.47,53124392.47,0.00,PASS,Verbatim stg_orders.tax_bdt (1247 banker-rounded rows preserved; never PG ROUND)
+completed_gross_billed_bdt,Completed orders,1147560246.47,1147560246.47,0.00,PASS,net_operating_revenue + stored_vat
+all_orders_gross_billed_bdt,All orders,1147618023.60,1147618023.60,0.00,PASS,Exact match across all 1M orders
+paid_payments_bdt,Paid payments,1147560246.47,1147560246.47,0.00,PASS,Reconciles 0.00 BDT to completed_gross_billed_bdt
+pending_payments_bdt,Pending payments,45124.13,45124.13,0.00,PASS,Matches 40 in-flight unpaid orders
+refunded_payments_bdt,Refunded payments,12653.00,12653.00,0.00,PASS,Matches 10 cancelled orders; never subtracted from paid_payments
+processed_refunds_bdt,Processed refunds,12653.00,12653.00,0.00,PASS,Reconciles 0.00 BDT to refunded_payments_bdt

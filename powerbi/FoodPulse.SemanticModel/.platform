@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "FoodPulse"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "073ea146-d374-4443-9a7a-92fa510d22aa"
+  }
+}

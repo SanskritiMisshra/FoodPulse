@@ -1,0 +1,100 @@
+table dim_restaurant
+	lineageTag: e82675ec-8781-5c14-b97b-de7b0e8498e7
+
+	column restaurant_sk
+		dataType: int64
+		isHidden
+		isKey
+		lineageTag: 0df2a0dd-23be-5445-9dbb-487b717cebe5
+		summarizeBy: none
+		sourceColumn: restaurant_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column restaurant_code
+		dataType: string
+		lineageTag: de7ead04-863f-55b4-9a48-d70a4449962b
+		summarizeBy: none
+		sourceColumn: restaurant_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column restaurant_name
+		dataType: string
+		lineageTag: 9b927008-044c-5302-8c94-69abf4a190e5
+		summarizeBy: none
+		sourceColumn: restaurant_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column currency_code
+		dataType: string
+		lineageTag: 5b109eb2-7faa-5221-9b99-b0aba5cb07a4
+		summarizeBy: none
+		sourceColumn: currency_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column currency_symbol
+		dataType: string
+		lineageTag: 12a849dc-b55d-5887-bbe2-6b5a732fe3e0
+		summarizeBy: none
+		sourceColumn: currency_symbol
+
+		annotation SummarizationSetBy = Automatic
+
+	column standard_vat_rate_pct
+		dataType: double
+		lineageTag: 1c035e6b-d5fc-58d7-9683-24c6fa8ad861
+		summarizeBy: none
+		sourceColumn: standard_vat_rate_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column default_delivery_fee_bdt
+		dataType: double
+		formatString: "৳"#,0.00;-"৳"#,0.00;"৳"0.00
+		lineageTag: 5d03da93-e86d-533c-a375-6c827fc02fb2
+		summarizeBy: none
+		sourceColumn: default_delivery_fee_bdt
+
+		annotation SummarizationSetBy = Automatic
+
+	column active_branch_count
+		dataType: int64
+		lineageTag: 05c48db0-167e-5188-8fcb-5c65a86d971f
+		summarizeBy: none
+		sourceColumn: active_branch_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_single_brand_source
+		dataType: boolean
+		lineageTag: 1b252ddf-d638-5ec4-b631-926061ae9f0b
+		summarizeBy: none
+		sourceColumn: is_single_brand_source
+
+		annotation SummarizationSetBy = Automatic
+
+	column _loaded_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: d6bfefd6-3286-4b20-89c0-f8ceb3dc5131
+		summarizeBy: none
+		sourceColumn: _loaded_at
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_restaurant = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "foodpulse"),
+				    Nav = Source{[Schema="analytics", Item="dim_restaurant"]}[Data]
+				in
+				    Nav
+
+	annotation PBI_ResultType = Table
+

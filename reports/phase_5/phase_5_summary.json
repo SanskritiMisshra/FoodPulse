@@ -1,0 +1,27 @@
+{
+  "executed_at_utc": "2026-12-28T14:54:07.962137+00:00",
+  "pbi_msmdsrv_port": 54030,
+  "pbix_path": "D:\\FoodPulse\\powerbi\\FoodPulse.pbix",
+  "pbix_exists": false,
+  "pbix_size_bytes": 0,
+  "total_checks": 330,
+  "passed": 330,
+  "failed": 0,
+  "overall_status": "PASS",
+  "dax_row_counts": {
+    "dim_date": 426,
+    "dim_restaurant": 1,
+    "dim_branch": 4,
+    "dim_customer": 5001,
+    "dim_category": 5,
+    "dim_product": 20,
+    "dim_payment_method": 6,
+    "dim_coupon": 7,
+    "dim_delivery_zone": 6,
+    "fact_order": 1000000,
+    "fact_order_item": 2498660,
+    "fact_payment": 1000000,
+    "fact_review": 748743
+  },
+  "failed_checks": []
+}

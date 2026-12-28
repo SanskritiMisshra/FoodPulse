@@ -1,0 +1,547 @@
+{
+  "schemas_verified": [
+    "analytics",
+    "audit",
+    "raw",
+    "staging"
+  ],
+  "raw_table_count": 44,
+  "total_db_rows": 14486962,
+  "expected_total_rows": 14486962,
+  "exact_total_row_match": true,
+  "all_44_tables_pass": true,
+  "float_columns_found": [],
+  "numeric_columns_count": 39,
+  "constraints_verified": {
+    "check_constraints": {
+      "total": 1,
+      "validated": 1
+    },
+    "foreign_keys": {
+      "total": 60,
+      "validated": 60
+    },
+    "primary_keys": {
+      "total": 44,
+      "validated": 44
+    },
+    "unique_constraints": {
+      "total": 22,
+      "validated": 22
+    }
+  },
+  "all_financial_benchmarks_pass": true,
+  "bi_role_blocked_from_raw_pii": true,
+  "financial_checks": [
+    {
+      "metric": "completed_orders",
+      "expected": "999950",
+      "postgres_observed": "999950",
+      "difference": "0",
+      "status": "PASS"
+    },
+    {
+      "metric": "gross_item_value_bdt",
+      "expected": "1141327650.00",
+      "postgres_observed": "1141327650.00",
+      "difference": "0.00",
+      "status": "PASS"
+    },
+    {
+      "metric": "item_discounts_bdt",
+      "expected": "52373730.00",
+      "postgres_observed": "52373730.00",
+      "difference": "0.00",
+      "status": "PASS"
+    },
+    {
+      "metric": "order_subtotal_bdt",
+      "expected": "1088953920.00",
+      "postgres_observed": "1088953920.00",
+      "difference": "0.00",
+      "status": "PASS"
+    },
+    {
+      "metric": "coupon_discounts_bdt",
+      "expected": "26466066.00",
+      "postgres_observed": "26466066.00",
+      "difference": "0.00",
+      "status": "PASS"
+    },
+    {
+      "metric": "net_merchandise_revenue_bdt",
+      "expected": "1062487854.00",
+      "postgres_observed": "1062487854.00",
+      "difference": "0.00",
+      "status": "PASS"
+    },
+    {
+      "metric": "delivery_fees_bdt",
+      "expected": "31948000.00",
+      "postgres_observed": "31948000.00",
+      "difference": "0.00",
+      "status": "PASS"
+    },
+    {
+      "metric": "net_operating_revenue_bdt",
+      "expected": "1094435854.00",
+      "postgres_observed": "1094435854.00",
+      "difference": "0.00",
+      "status": "PASS"
+    },
+    {
+      "metric": "vat_tax_bdt",
+      "expected": "53124392.47",
+      "postgres_observed": "53124392.47",
+      "difference": "0.00",
+      "status": "PASS"
+    },
+    {
+      "metric": "gross_customer_billed_bdt",
+      "expected": "1147560246.47",
+      "postgres_observed": "1147560246.47",
+      "difference": "0.00",
+      "status": "PASS"
+    },
+    {
+      "metric": "completed_items_subtotal_bdt",
+      "expected": "1088953920.00",
+      "postgres_observed": "1088953920.00",
+      "difference": "0.00",
+      "status": "PASS"
+    },
+    {
+      "metric": "paid_payments_bdt",
+      "expected": "1147560246.47",
+      "postgres_observed": "1147560246.47",
+      "difference": "0.00",
+      "status": "PASS"
+    },
+    {
+      "metric": "pending_payments_bdt",
+      "expected": "45124.13",
+      "postgres_observed": "45124.13",
+      "difference": "0.00",
+      "status": "PASS"
+    },
+    {
+      "metric": "refunded_payments_bdt",
+      "expected": "12653.00",
+      "postgres_observed": "12653.00",
+      "difference": "0.00",
+      "status": "PASS"
+    },
+    {
+      "metric": "processed_refunds_bdt",
+      "expected": "12653.00",
+      "postgres_observed": "12653.00",
+      "difference": "0.00",
+      "status": "PASS"
+    },
+    {
+      "metric": "all_orders_gross_billed_bdt",
+      "expected": "1147618023.60",
+      "postgres_observed": "1147618023.60",
+      "difference": "0.00",
+      "status": "PASS"
+    }
+  ],
+  "table_checks": [
+    {
+      "table_name": "activity_logs",
+      "expected_rows": 15010,
+      "db_rows": 15010,
+      "row_diff": 0,
+      "expected_source_cols": 10,
+      "db_total_cols": 13,
+      "status": "PASS"
+    },
+    {
+      "table_name": "auth_tokens",
+      "expected_rows": 50,
+      "db_rows": 50,
+      "row_diff": 0,
+      "expected_source_cols": 9,
+      "db_total_cols": 12,
+      "status": "PASS"
+    },
+    {
+      "table_name": "banners",
+      "expected_rows": 5,
+      "db_rows": 5,
+      "row_diff": 0,
+      "expected_source_cols": 9,
+      "db_total_cols": 12,
+      "status": "PASS"
+    },
+    {
+      "table_name": "branches",
+      "expected_rows": 3,
+      "db_rows": 3,
+      "row_diff": 0,
+      "expected_source_cols": 9,
+      "db_total_cols": 12,
+      "status": "PASS"
+    },
+    {
+      "table_name": "cart_items",
+      "expected_rows": 45,
+      "db_rows": 45,
+      "row_diff": 0,
+      "expected_source_cols": 6,
+      "db_total_cols": 9,
+      "status": "PASS"
+    },
+    {
+      "table_name": "carts",
+      "expected_rows": 25,
+      "db_rows": 25,
+      "row_diff": 0,
+      "expected_source_cols": 4,
+      "db_total_cols": 7,
+      "status": "PASS"
+    },
+    {
+      "table_name": "categories",
+      "expected_rows": 5,
+      "db_rows": 5,
+      "row_diff": 0,
+      "expected_source_cols": 7,
+      "db_total_cols": 10,
+      "status": "PASS"
+    },
+    {
+      "table_name": "coupon_redemptions",
+      "expected_rows": 386527,
+      "db_rows": 386527,
+      "row_diff": 0,
+      "expected_source_cols": 6,
+      "db_total_cols": 9,
+      "status": "PASS"
+    },
+    {
+      "table_name": "coupons",
+      "expected_rows": 6,
+      "db_rows": 6,
+      "row_diff": 0,
+      "expected_source_cols": 15,
+      "db_total_cols": 18,
+      "status": "PASS"
+    },
+    {
+      "table_name": "customer_addresses",
+      "expected_rows": 6627,
+      "db_rows": 6627,
+      "row_diff": 0,
+      "expected_source_cols": 16,
+      "db_total_cols": 19,
+      "status": "PASS"
+    },
+    {
+      "table_name": "customers",
+      "expected_rows": 5000,
+      "db_rows": 5000,
+      "row_diff": 0,
+      "expected_source_cols": 12,
+      "db_total_cols": 15,
+      "status": "PASS"
+    },
+    {
+      "table_name": "deliveries",
+      "expected_rows": 550245,
+      "db_rows": 550245,
+      "row_diff": 0,
+      "expected_source_cols": 10,
+      "db_total_cols": 13,
+      "status": "PASS"
+    },
+    {
+      "table_name": "delivery_personnel",
+      "expected_rows": 6,
+      "db_rows": 6,
+      "row_diff": 0,
+      "expected_source_cols": 8,
+      "db_total_cols": 11,
+      "status": "PASS"
+    },
+    {
+      "table_name": "delivery_tracking",
+      "expected_rows": 1650735,
+      "db_rows": 1650735,
+      "row_diff": 0,
+      "expected_source_cols": 5,
+      "db_total_cols": 8,
+      "status": "PASS"
+    },
+    {
+      "table_name": "delivery_zones",
+      "expected_rows": 5,
+      "db_rows": 5,
+      "row_diff": 0,
+      "expected_source_cols": 6,
+      "db_total_cols": 9,
+      "status": "PASS"
+    },
+    {
+      "table_name": "dining_tables",
+      "expected_rows": 30,
+      "db_rows": 30,
+      "row_diff": 0,
+      "expected_source_cols": 7,
+      "db_total_cols": 10,
+      "status": "PASS"
+    },
+    {
+      "table_name": "favorites",
+      "expected_rows": 10000,
+      "db_rows": 10000,
+      "row_diff": 0,
+      "expected_source_cols": 4,
+      "db_total_cols": 7,
+      "status": "PASS"
+    },
+    {
+      "table_name": "holidays",
+      "expected_rows": 9,
+      "db_rows": 9,
+      "row_diff": 0,
+      "expected_source_cols": 5,
+      "db_total_cols": 8,
+      "status": "PASS"
+    },
+    {
+      "table_name": "ingredients",
+      "expected_rows": 20,
+      "db_rows": 20,
+      "row_diff": 0,
+      "expected_source_cols": 8,
+      "db_total_cols": 11,
+      "status": "PASS"
+    },
+    {
+      "table_name": "loyalty_transactions",
+      "expected_rows": 5000,
+      "db_rows": 5000,
+      "row_diff": 0,
+      "expected_source_cols": 8,
+      "db_total_cols": 11,
+      "status": "PASS"
+    },
+    {
+      "table_name": "notifications",
+      "expected_rows": 50030,
+      "db_rows": 50030,
+      "row_diff": 0,
+      "expected_source_cols": 10,
+      "db_total_cols": 13,
+      "status": "PASS"
+    },
+    {
+      "table_name": "operating_hours",
+      "expected_rows": 21,
+      "db_rows": 21,
+      "row_diff": 0,
+      "expected_source_cols": 6,
+      "db_total_cols": 9,
+      "status": "PASS"
+    },
+    {
+      "table_name": "order_items",
+      "expected_rows": 2498660,
+      "db_rows": 2498660,
+      "row_diff": 0,
+      "expected_source_cols": 8,
+      "db_total_cols": 11,
+      "status": "PASS"
+    },
+    {
+      "table_name": "order_status_history",
+      "expected_rows": 6550136,
+      "db_rows": 6550136,
+      "row_diff": 0,
+      "expected_source_cols": 6,
+      "db_total_cols": 9,
+      "status": "PASS"
+    },
+    {
+      "table_name": "orders",
+      "expected_rows": 1000000,
+      "db_rows": 1000000,
+      "row_diff": 0,
+      "expected_source_cols": 28,
+      "db_total_cols": 31,
+      "status": "PASS"
+    },
+    {
+      "table_name": "otp_verifications",
+      "expected_rows": 30,
+      "db_rows": 30,
+      "row_diff": 0,
+      "expected_source_cols": 9,
+      "db_total_cols": 12,
+      "status": "PASS"
+    },
+    {
+      "table_name": "password_resets",
+      "expected_rows": 10,
+      "db_rows": 10,
+      "row_diff": 0,
+      "expected_source_cols": 6,
+      "db_total_cols": 9,
+      "status": "PASS"
+    },
+    {
+      "table_name": "payments",
+      "expected_rows": 1000000,
+      "db_rows": 1000000,
+      "row_diff": 0,
+      "expected_source_cols": 9,
+      "db_total_cols": 12,
+      "status": "PASS"
+    },
+    {
+      "table_name": "product_images",
+      "expected_rows": 30,
+      "db_rows": 30,
+      "row_diff": 0,
+      "expected_source_cols": 5,
+      "db_total_cols": 8,
+      "status": "PASS"
+    },
+    {
+      "table_name": "product_ingredients",
+      "expected_rows": 54,
+      "db_rows": 54,
+      "row_diff": 0,
+      "expected_source_cols": 5,
+      "db_total_cols": 8,
+      "status": "PASS"
+    },
+    {
+      "table_name": "product_promotions",
+      "expected_rows": 13,
+      "db_rows": 13,
+      "row_diff": 0,
+      "expected_source_cols": 3,
+      "db_total_cols": 6,
+      "status": "PASS"
+    },
+    {
+      "table_name": "products",
+      "expected_rows": 20,
+      "db_rows": 20,
+      "row_diff": 0,
+      "expected_source_cols": 10,
+      "db_total_cols": 13,
+      "status": "PASS"
+    },
+    {
+      "table_name": "promotions",
+      "expected_rows": 5,
+      "db_rows": 5,
+      "row_diff": 0,
+      "expected_source_cols": 9,
+      "db_total_cols": 12,
+      "status": "PASS"
+    },
+    {
+      "table_name": "purchase_order_items",
+      "expected_rows": 47,
+      "db_rows": 47,
+      "row_diff": 0,
+      "expected_source_cols": 6,
+      "db_total_cols": 9,
+      "status": "PASS"
+    },
+    {
+      "table_name": "purchase_orders",
+      "expected_rows": 15,
+      "db_rows": 15,
+      "row_diff": 0,
+      "expected_source_cols": 11,
+      "db_total_cols": 14,
+      "status": "PASS"
+    },
+    {
+      "table_name": "referrals",
+      "expected_rows": 1486,
+      "db_rows": 1486,
+      "row_diff": 0,
+      "expected_source_cols": 7,
+      "db_total_cols": 10,
+      "status": "PASS"
+    },
+    {
+      "table_name": "refunds",
+      "expected_rows": 10,
+      "db_rows": 10,
+      "row_diff": 0,
+      "expected_source_cols": 9,
+      "db_total_cols": 12,
+      "status": "PASS"
+    },
+    {
+      "table_name": "reviews",
+      "expected_rows": 748743,
+      "db_rows": 748743,
+      "row_diff": 0,
+      "expected_source_cols": 8,
+      "db_total_cols": 11,
+      "status": "PASS"
+    },
+    {
+      "table_name": "settings",
+      "expected_rows": 10,
+      "db_rows": 10,
+      "row_diff": 0,
+      "expected_source_cols": 7,
+      "db_total_cols": 10,
+      "status": "PASS"
+    },
+    {
+      "table_name": "stock_movements",
+      "expected_rows": 46,
+      "db_rows": 46,
+      "row_diff": 0,
+      "expected_source_cols": 10,
+      "db_total_cols": 13,
+      "status": "PASS"
+    },
+    {
+      "table_name": "suppliers",
+      "expected_rows": 5,
+      "db_rows": 5,
+      "row_diff": 0,
+      "expected_source_cols": 8,
+      "db_total_cols": 11,
+      "status": "PASS"
+    },
+    {
+      "table_name": "support_tickets",
+      "expected_rows": 3000,
+      "db_rows": 3000,
+      "row_diff": 0,
+      "expected_source_cols": 10,
+      "db_total_cols": 13,
+      "status": "PASS"
+    },
+    {
+      "table_name": "ticket_messages",
+      "expected_rows": 5218,
+      "db_rows": 5218,
+      "row_diff": 0,
+      "expected_source_cols": 6,
+      "db_total_cols": 9,
+      "status": "PASS"
+    },
+    {
+      "table_name": "users",
+      "expected_rows": 20,
+      "db_rows": 20,
+      "row_diff": 0,
+      "expected_source_cols": 11,
+      "db_total_cols": 14,
+      "status": "PASS"
+    }
+  ]
+}

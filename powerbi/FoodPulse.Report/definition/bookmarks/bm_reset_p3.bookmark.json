@@ -1,0 +1,20 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/1.4.0/schema.json",
+  "displayName": "Reset Product & Category Analytics",
+  "name": "bm_reset_p3",
+  "options": {
+    "targetVisualNames": [],
+    "suppressDisplay": false,
+    "suppressData": false,
+    "suppressActiveSection": false
+  },
+  "explorationState": {
+    "version": "1.3",
+    "activeSection": "ProductCategory",
+    "sections": {
+      "ProductCategory": {
+        "visualContainers": {}
+      }
+    }
+  }
+}

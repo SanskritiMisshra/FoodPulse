@@ -1,0 +1,232 @@
+{
+  "executed_at_utc": "2026-12-28T13:10:23.251560+00:00",
+  "build": {
+    "batch_id": 4,
+    "status": "COMPLETED",
+    "dimensions_loaded": 9,
+    "facts_loaded": 4,
+    "views_created": 9,
+    "total_dimension_rows": 5477,
+    "total_fact_rows": 5247403,
+    "c_free_gib_start": 15.203,
+    "c_free_gib_end": 15.166,
+    "d_free_gib_start": 194.395,
+    "d_free_gib_end": 194.956,
+    "duration_sec": 590.487,
+    "object_logs": [
+      {
+        "object_type": "DIMENSION",
+        "target_table": "analytics.dim_date",
+        "source_row_count": 427,
+        "loaded_row_count": 427,
+        "reconciled": true,
+        "duration_sec": 1.346,
+        "status": "SUCCESS"
+      },
+      {
+        "object_type": "DIMENSION",
+        "target_table": "analytics.dim_restaurant",
+        "source_row_count": 1,
+        "loaded_row_count": 1,
+        "reconciled": true,
+        "duration_sec": 1.346,
+        "status": "SUCCESS"
+      },
+      {
+        "object_type": "DIMENSION",
+        "target_table": "analytics.dim_branch",
+        "source_row_count": 4,
+        "loaded_row_count": 4,
+        "reconciled": true,
+        "duration_sec": 1.346,
+        "status": "SUCCESS"
+      },
+      {
+        "object_type": "DIMENSION",
+        "target_table": "analytics.dim_customer",
+        "source_row_count": 5001,
+        "loaded_row_count": 5001,
+        "reconciled": true,
+        "duration_sec": 1.346,
+        "status": "SUCCESS"
+      },
+      {
+        "object_type": "DIMENSION",
+        "target_table": "analytics.dim_category",
+        "source_row_count": 5,
+        "loaded_row_count": 5,
+        "reconciled": true,
+        "duration_sec": 1.346,
+        "status": "SUCCESS"
+      },
+      {
+        "object_type": "DIMENSION",
+        "target_table": "analytics.dim_product",
+        "source_row_count": 20,
+        "loaded_row_count": 20,
+        "reconciled": true,
+        "duration_sec": 1.346,
+        "status": "SUCCESS"
+      },
+      {
+        "object_type": "DIMENSION",
+        "target_table": "analytics.dim_payment_method",
+        "source_row_count": 6,
+        "loaded_row_count": 6,
+        "reconciled": true,
+        "duration_sec": 1.346,
+        "status": "SUCCESS"
+      },
+      {
+        "object_type": "DIMENSION",
+        "target_table": "analytics.dim_coupon",
+        "source_row_count": 7,
+        "loaded_row_count": 7,
+        "reconciled": true,
+        "duration_sec": 1.346,
+        "status": "SUCCESS"
+      },
+      {
+        "object_type": "DIMENSION",
+        "target_table": "analytics.dim_delivery_zone",
+        "source_row_count": 6,
+        "loaded_row_count": 6,
+        "reconciled": true,
+        "duration_sec": 1.346,
+        "status": "SUCCESS"
+      },
+      {
+        "object_type": "FACT",
+        "target_table": "analytics.fact_order",
+        "source_row_count": 1000000,
+        "loaded_row_count": 1000000,
+        "reconciled": true,
+        "duration_sec": 576.829,
+        "status": "SUCCESS"
+      },
+      {
+        "object_type": "FACT",
+        "target_table": "analytics.fact_order_item",
+        "source_row_count": 2498660,
+        "loaded_row_count": 2498660,
+        "reconciled": true,
+        "duration_sec": 576.829,
+        "status": "SUCCESS"
+      },
+      {
+        "object_type": "FACT",
+        "target_table": "analytics.fact_payment",
+        "source_row_count": 1000000,
+        "loaded_row_count": 1000000,
+        "reconciled": true,
+        "duration_sec": 576.829,
+        "status": "SUCCESS"
+      },
+      {
+        "object_type": "FACT",
+        "target_table": "analytics.fact_review",
+        "source_row_count": 748743,
+        "loaded_row_count": 748743,
+        "reconciled": true,
+        "duration_sec": 576.829,
+        "status": "SUCCESS"
+      },
+      {
+        "object_type": "VIEW",
+        "target_table": "analytics.vw_executive_kpi_summary",
+        "source_row_count": 1,
+        "loaded_row_count": 1,
+        "reconciled": true,
+        "duration_sec": 0.183,
+        "status": "SUCCESS"
+      },
+      {
+        "object_type": "VIEW",
+        "target_table": "analytics.vw_daily_revenue",
+        "source_row_count": 162,
+        "loaded_row_count": 162,
+        "reconciled": true,
+        "duration_sec": 0.183,
+        "status": "SUCCESS"
+      },
+      {
+        "object_type": "VIEW",
+        "target_table": "analytics.vw_monthly_revenue",
+        "source_row_count": 6,
+        "loaded_row_count": 6,
+        "reconciled": true,
+        "duration_sec": 0.183,
+        "status": "SUCCESS"
+      },
+      {
+        "object_type": "VIEW",
+        "target_table": "analytics.vw_order_volume_and_status",
+        "source_row_count": 10,
+        "loaded_row_count": 10,
+        "reconciled": true,
+        "duration_sec": 0.183,
+        "status": "SUCCESS"
+      },
+      {
+        "object_type": "VIEW",
+        "target_table": "analytics.vw_product_category_performance",
+        "source_row_count": 20,
+        "loaded_row_count": 20,
+        "reconciled": true,
+        "duration_sec": 0.183,
+        "status": "SUCCESS"
+      },
+      {
+        "object_type": "VIEW",
+        "target_table": "analytics.vw_branch_performance",
+        "source_row_count": 3,
+        "loaded_row_count": 3,
+        "reconciled": true,
+        "duration_sec": 0.183,
+        "status": "SUCCESS"
+      },
+      {
+        "object_type": "VIEW",
+        "target_table": "analytics.vw_payment_method_analysis",
+        "source_row_count": 17,
+        "loaded_row_count": 17,
+        "reconciled": true,
+        "duration_sec": 0.183,
+        "status": "SUCCESS"
+      },
+      {
+        "object_type": "VIEW",
+        "target_table": "analytics.vw_coupon_discount_analysis",
+        "source_row_count": 12,
+        "loaded_row_count": 12,
+        "reconciled": true,
+        "duration_sec": 0.183,
+        "status": "SUCCESS"
+      },
+      {
+        "object_type": "VIEW",
+        "target_table": "analytics.vw_review_analysis",
+        "source_row_count": 38,
+        "loaded_row_count": 38,
+        "reconciled": true,
+        "duration_sec": 0.183,
+        "status": "SUCCESS"
+      }
+    ]
+  },
+  "validation": {
+    "batch_id": 4,
+    "all_passed": true,
+    "checks_passed": 30,
+    "checks_total": 30,
+    "financial_passed": 20,
+    "financial_total": 20,
+    "bi_accessible_objects": 22,
+    "bi_total_analytics_objects": 22,
+    "bi_blocked_non_analytics": 4,
+    "raw_immutable_ok": true,
+    "staging_immutable_ok": true,
+    "c_free_gib": 15.166,
+    "d_free_gib": 194.956
+  }
+}

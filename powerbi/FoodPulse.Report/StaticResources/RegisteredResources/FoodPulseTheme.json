@@ -1,0 +1,73 @@
+{
+  "name": "FoodPulse Executive Enterprise Theme",
+  "dataColors": [
+    "#0D9488",
+    "#2563EB",
+    "#7C3AED",
+    "#EA580C",
+    "#DC2626",
+    "#64748B",
+    "#059669",
+    "#0284C7"
+  ],
+  "background": "#EEF2F7",
+  "foreground": "#0F1E3A",
+  "tableAccent": "#0D9488",
+  "good": "#0D9488",
+  "neutral": "#EA580C",
+  "bad": "#DC2626",
+  "textClasses": {
+    "callout": {
+      "fontSize": 20,
+      "fontFace": "Segoe UI Bold",
+      "color": "#0F1E3A"
+    },
+    "title": {
+      "fontSize": 10,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#0F1E3A"
+    },
+    "header": {
+      "fontSize": 9,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#0F1E3A"
+    },
+    "label": {
+      "fontSize": 8.5,
+      "fontFace": "Segoe UI",
+      "color": "#5B6B82"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#DDE5EF"
+              }
+            },
+            "radius": 10
+          }
+        ],
+        "visualHeader": [
+          {
+            "show": true
+          }
+        ]
+      }
+    }
+  }
+}

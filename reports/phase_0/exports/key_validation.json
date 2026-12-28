@@ -1,0 +1,1171 @@
+[
+  {
+    "table_name": "activity_logs",
+    "declared_pk": [
+      "id"
+    ],
+    "pk_validation": {
+      "columns": [
+        "id"
+      ],
+      "total_rows": 15010,
+      "non_null_rows": 15010,
+      "null_key_rows": 0,
+      "distinct_keys": 15010,
+      "duplicate_rows": 0,
+      "uniqueness_pct": 100.0,
+      "result": "PASS"
+    },
+    "unique_validations": [],
+    "full_row_duplicate_count": 0
+  },
+  {
+    "table_name": "auth_tokens",
+    "declared_pk": [
+      "id"
+    ],
+    "pk_validation": {
+      "columns": [
+        "id"
+      ],
+      "total_rows": 50,
+      "non_null_rows": 50,
+      "null_key_rows": 0,
+      "distinct_keys": 50,
+      "duplicate_rows": 0,
+      "uniqueness_pct": 100.0,
+      "result": "PASS"
+    },
+    "unique_validations": [
+      {
+        "columns": [
+          "token_hash"
+        ],
+        "total_rows": 50,
+        "non_null_rows": 50,
+        "null_key_rows": 0,
+        "distinct_keys": 50,
+        "duplicate_rows": 0,
+        "uniqueness_pct": 100.0,
+        "result": "PASS"
+      }
+    ],
+    "full_row_duplicate_count": 0
+  },
+  {
+    "table_name": "banners",
+    "declared_pk": [
+      "id"
+    ],
+    "pk_validation": {
+      "columns": [
+        "id"
+      ],
+      "total_rows": 5,
+      "non_null_rows": 5,
+      "null_key_rows": 0,
+      "distinct_keys": 5,
+      "duplicate_rows": 0,
+      "uniqueness_pct": 100.0,
+      "result": "PASS"
+    },
+    "unique_validations": [],
+    "full_row_duplicate_count": 0
+  },
+  {
+    "table_name": "branches",
+    "declared_pk": [
+      "id"
+    ],
+    "pk_validation": {
+      "columns": [
+        "id"
+      ],
+      "total_rows": 3,
+      "non_null_rows": 3,
+      "null_key_rows": 0,
+      "distinct_keys": 3,
+      "duplicate_rows": 0,
+      "uniqueness_pct": 100.0,
+      "result": "PASS"
+    },
+    "unique_validations": [],
+    "full_row_duplicate_count": 0
+  },
+  {
+    "table_name": "cart_items",
+    "declared_pk": [
+      "id"
+    ],
+    "pk_validation": {
+      "columns": [
+        "id"
+      ],
+      "total_rows": 45,
+      "non_null_rows": 45,
+      "null_key_rows": 0,
+      "distinct_keys": 45,
+      "duplicate_rows": 0,
+      "uniqueness_pct": 100.0,
+      "result": "PASS"
+    },
+    "unique_validations": [
+      {
+        "columns": [
+          "cart_id",
+          "product_id"
+        ],
+        "total_rows": 45,
+        "non_null_rows": 45,
+        "null_key_rows": 0,
+        "distinct_keys": 45,
+        "duplicate_rows": 0,
+        "uniqueness_pct": 100.0,
+        "result": "PASS"
+      }
+    ],
+    "full_row_duplicate_count": 0
+  },
+  {
+    "table_name": "carts",
+    "declared_pk": [
+      "id"
+    ],
+    "pk_validation": {
+      "columns": [
+        "id"
+      ],
+      "total_rows": 25,
+      "non_null_rows": 25,
+      "null_key_rows": 0,
+      "distinct_keys": 25,
+      "duplicate_rows": 0,
+      "uniqueness_pct": 100.0,
+      "result": "PASS"
+    },
+    "unique_validations": [
+      {
+        "columns": [
+          "customer_id"
+        ],
+        "total_rows": 25,
+        "non_null_rows": 25,
+        "null_key_rows": 0,
+        "distinct_keys": 25,
+        "duplicate_rows": 0,
+        "uniqueness_pct": 100.0,
+        "result": "PASS"
+      }
+    ],
+    "full_row_duplicate_count": 0
+  },
+  {
+    "table_name": "categories",
+    "declared_pk": [
+      "id"
+    ],
+    "pk_validation": {
+      "columns": [
+        "id"
+      ],
+      "total_rows": 5,
+      "non_null_rows": 5,
+      "null_key_rows": 0,
+      "distinct_keys": 5,
+      "duplicate_rows": 0,
+      "uniqueness_pct": 100.0,
+      "result": "PASS"
+    },
+    "unique_validations": [],
+    "full_row_duplicate_count": 0
+  },
+  {
+    "table_name": "coupon_redemptions",
+    "declared_pk": [
+      "id"
+    ],
+    "pk_validation": {
+      "columns": [
+        "id"
+      ],
+      "total_rows": 386527,
+      "non_null_rows": 386527,
+      "null_key_rows": 0,
+      "distinct_keys": 386527,
+      "duplicate_rows": 0,
+      "uniqueness_pct": 100.0,
+      "result": "PASS"
+    },
+    "unique_validations": [],
+    "full_row_duplicate_count": 0
+  },
+  {
+    "table_name": "coupons",
+    "declared_pk": [
+      "id"
+    ],
+    "pk_validation": {
+      "columns": [
+        "id"
+      ],
+      "total_rows": 6,
+      "non_null_rows": 6,
+      "null_key_rows": 0,
+      "distinct_keys": 6,
+      "duplicate_rows": 0,
+      "uniqueness_pct": 100.0,
+      "result": "PASS"
+    },
+    "unique_validations": [
+      {
+        "columns": [
+          "code"
+        ],
+        "total_rows": 6,
+        "non_null_rows": 6,
+        "null_key_rows": 0,
+        "distinct_keys": 6,
+        "duplicate_rows": 0,
+        "uniqueness_pct": 100.0,
+        "result": "PASS"
+      }
+    ],
+    "full_row_duplicate_count": 0
+  },
+  {
+    "table_name": "customer_addresses",
+    "declared_pk": [
+      "id"
+    ],
+    "pk_validation": {
+      "columns": [
+        "id"
+      ],
+      "total_rows": 6627,
+      "non_null_rows": 6627,
+      "null_key_rows": 0,
+      "distinct_keys": 6627,
+      "duplicate_rows": 0,
+      "uniqueness_pct": 100.0,
+      "result": "PASS"
+    },
+    "unique_validations": [],
+    "full_row_duplicate_count": 0
+  },
+  {
+    "table_name": "customers",
+    "declared_pk": [
+      "id"
+    ],
+    "pk_validation": {
+      "columns": [
+        "id"
+      ],
+      "total_rows": 5000,
+      "non_null_rows": 5000,
+      "null_key_rows": 0,
+      "distinct_keys": 5000,
+      "duplicate_rows": 0,
+      "uniqueness_pct": 100.0,
+      "result": "PASS"
+    },
+    "unique_validations": [
+      {
+        "columns": [
+          "phone"
+        ],
+        "total_rows": 5000,
+        "non_null_rows": 5000,
+        "null_key_rows": 0,
+        "distinct_keys": 5000,
+        "duplicate_rows": 0,
+        "uniqueness_pct": 100.0,
+        "result": "PASS"
+      },
+      {
+        "columns": [
+          "email"
+        ],
+        "total_rows": 5000,
+        "non_null_rows": 5000,
+        "null_key_rows": 0,
+        "distinct_keys": 5000,
+        "duplicate_rows": 0,
+        "uniqueness_pct": 100.0,
+        "result": "PASS"
+      },
+      {
+        "columns": [
+          "referral_code"
+        ],
+        "total_rows": 5000,
+        "non_null_rows": 5000,
+        "null_key_rows": 0,
+        "distinct_keys": 5000,
+        "duplicate_rows": 0,
+        "uniqueness_pct": 100.0,
+        "result": "PASS"
+      }
+    ],
+    "full_row_duplicate_count": 0
+  },
+  {
+    "table_name": "deliveries",
+    "declared_pk": [
+      "id"
+    ],
+    "pk_validation": {
+      "columns": [
+        "id"
+      ],
+      "total_rows": 550245,
+      "non_null_rows": 550245,
+      "null_key_rows": 0,
+      "distinct_keys": 550245,
+      "duplicate_rows": 0,
+      "uniqueness_pct": 100.0,
+      "result": "PASS"
+    },
+    "unique_validations": [
+      {
+        "columns": [
+          "order_id"
+        ],
+        "total_rows": 550245,
+        "non_null_rows": 550245,
+        "null_key_rows": 0,
+        "distinct_keys": 550245,
+        "duplicate_rows": 0,
+        "uniqueness_pct": 100.0,
+        "result": "PASS"
+      }
+    ],
+    "full_row_duplicate_count": 0
+  },
+  {
+    "table_name": "delivery_personnel",
+    "declared_pk": [
+      "id"
+    ],
+    "pk_validation": {
+      "columns": [
+        "id"
+      ],
+      "total_rows": 6,
+      "non_null_rows": 6,
+      "null_key_rows": 0,
+      "distinct_keys": 6,
+      "duplicate_rows": 0,
+      "uniqueness_pct": 100.0,
+      "result": "PASS"
+    },
+    "unique_validations": [
+      {
+        "columns": [
+          "user_id"
+        ],
+        "total_rows": 6,
+        "non_null_rows": 6,
+        "null_key_rows": 0,
+        "distinct_keys": 6,
+        "duplicate_rows": 0,
+        "uniqueness_pct": 100.0,
+        "result": "PASS"
+      }
+    ],
+    "full_row_duplicate_count": 0
+  },
+  {
+    "table_name": "delivery_tracking",
+    "declared_pk": [
+      "id"
+    ],
+    "pk_validation": {
+      "columns": [
+        "id"
+      ],
+      "total_rows": 1650735,
+      "non_null_rows": 1650735,
+      "null_key_rows": 0,
+      "distinct_keys": 1650735,
+      "duplicate_rows": 0,
+      "uniqueness_pct": 100.0,
+      "result": "PASS"
+    },
+    "unique_validations": [],
+    "full_row_duplicate_count": 0
+  },
+  {
+    "table_name": "delivery_zones",
+    "declared_pk": [
+      "id"
+    ],
+    "pk_validation": {
+      "columns": [
+        "id"
+      ],
+      "total_rows": 5,
+      "non_null_rows": 5,
+      "null_key_rows": 0,
+      "distinct_keys": 5,
+      "duplicate_rows": 0,
+      "uniqueness_pct": 100.0,
+      "result": "PASS"
+    },
+    "unique_validations": [],
+    "full_row_duplicate_count": 0
+  },
+  {
+    "table_name": "dining_tables",
+    "declared_pk": [
+      "id"
+    ],
+    "pk_validation": {
+      "columns": [
+        "id"
+      ],
+      "total_rows": 30,
+      "non_null_rows": 30,
+      "null_key_rows": 0,
+      "distinct_keys": 30,
+      "duplicate_rows": 0,
+      "uniqueness_pct": 100.0,
+      "result": "PASS"
+    },
+    "unique_validations": [
+      {
+        "columns": [
+          "qr_code"
+        ],
+        "total_rows": 30,
+        "non_null_rows": 30,
+        "null_key_rows": 0,
+        "distinct_keys": 30,
+        "duplicate_rows": 0,
+        "uniqueness_pct": 100.0,
+        "result": "PASS"
+      },
+      {
+        "columns": [
+          "branch_id",
+          "table_number"
+        ],
+        "total_rows": 30,
+        "non_null_rows": 30,
+        "null_key_rows": 0,
+        "distinct_keys": 30,
+        "duplicate_rows": 0,
+        "uniqueness_pct": 100.0,
+        "result": "PASS"
+      }
+    ],
+    "full_row_duplicate_count": 0
+  },
+  {
+    "table_name": "favorites",
+    "declared_pk": [
+      "id"
+    ],
+    "pk_validation": {
+      "columns": [
+        "id"
+      ],
+      "total_rows": 10000,
+      "non_null_rows": 10000,
+      "null_key_rows": 0,
+      "distinct_keys": 10000,
+      "duplicate_rows": 0,
+      "uniqueness_pct": 100.0,
+      "result": "PASS"
+    },
+    "unique_validations": [
+      {
+        "columns": [
+          "customer_id",
+          "product_id"
+        ],
+        "total_rows": 10000,
+        "non_null_rows": 10000,
+        "null_key_rows": 0,
+        "distinct_keys": 10000,
+        "duplicate_rows": 0,
+        "uniqueness_pct": 100.0,
+        "result": "PASS"
+      }
+    ],
+    "full_row_duplicate_count": 0
+  },
+  {
+    "table_name": "holidays",
+    "declared_pk": [
+      "id"
+    ],
+    "pk_validation": {
+      "columns": [
+        "id"
+      ],
+      "total_rows": 9,
+      "non_null_rows": 9,
+      "null_key_rows": 0,
+      "distinct_keys": 9,
+      "duplicate_rows": 0,
+      "uniqueness_pct": 100.0,
+      "result": "PASS"
+    },
+    "unique_validations": [],
+    "full_row_duplicate_count": 0
+  },
+  {
+    "table_name": "ingredients",
+    "declared_pk": [
+      "id"
+    ],
+    "pk_validation": {
+      "columns": [
+        "id"
+      ],
+      "total_rows": 20,
+      "non_null_rows": 20,
+      "null_key_rows": 0,
+      "distinct_keys": 20,
+      "duplicate_rows": 0,
+      "uniqueness_pct": 100.0,
+      "result": "PASS"
+    },
+    "unique_validations": [],
+    "full_row_duplicate_count": 0
+  },
+  {
+    "table_name": "loyalty_transactions",
+    "declared_pk": [
+      "id"
+    ],
+    "pk_validation": {
+      "columns": [
+        "id"
+      ],
+      "total_rows": 5000,
+      "non_null_rows": 5000,
+      "null_key_rows": 0,
+      "distinct_keys": 5000,
+      "duplicate_rows": 0,
+      "uniqueness_pct": 100.0,
+      "result": "PASS"
+    },
+    "unique_validations": [],
+    "full_row_duplicate_count": 0
+  },
+  {
+    "table_name": "notifications",
+    "declared_pk": [
+      "id"
+    ],
+    "pk_validation": {
+      "columns": [
+        "id"
+      ],
+      "total_rows": 50030,
+      "non_null_rows": 50030,
+      "null_key_rows": 0,
+      "distinct_keys": 50030,
+      "duplicate_rows": 0,
+      "uniqueness_pct": 100.0,
+      "result": "PASS"
+    },
+    "unique_validations": [],
+    "full_row_duplicate_count": 0
+  },
+  {
+    "table_name": "operating_hours",
+    "declared_pk": [
+      "id"
+    ],
+    "pk_validation": {
+      "columns": [
+        "id"
+      ],
+      "total_rows": 21,
+      "non_null_rows": 21,
+      "null_key_rows": 0,
+      "distinct_keys": 21,
+      "duplicate_rows": 0,
+      "uniqueness_pct": 100.0,
+      "result": "PASS"
+    },
+    "unique_validations": [
+      {
+        "columns": [
+          "branch_id",
+          "day"
+        ],
+        "total_rows": 21,
+        "non_null_rows": 21,
+        "null_key_rows": 0,
+        "distinct_keys": 21,
+        "duplicate_rows": 0,
+        "uniqueness_pct": 100.0,
+        "result": "PASS"
+      }
+    ],
+    "full_row_duplicate_count": 0
+  },
+  {
+    "table_name": "order_items",
+    "declared_pk": [
+      "id"
+    ],
+    "pk_validation": {
+      "columns": [
+        "id"
+      ],
+      "total_rows": 2498660,
+      "non_null_rows": 2498660,
+      "null_key_rows": 0,
+      "distinct_keys": 2498660,
+      "duplicate_rows": 0,
+      "uniqueness_pct": 100.0,
+      "result": "PASS"
+    },
+    "unique_validations": [],
+    "full_row_duplicate_count": 0
+  },
+  {
+    "table_name": "order_status_history",
+    "declared_pk": [
+      "id"
+    ],
+    "pk_validation": {
+      "columns": [
+        "id"
+      ],
+      "total_rows": 6550136,
+      "non_null_rows": 6550136,
+      "null_key_rows": 0,
+      "distinct_keys": 6550136,
+      "duplicate_rows": 0,
+      "uniqueness_pct": 100.0,
+      "result": "PASS"
+    },
+    "unique_validations": [],
+    "full_row_duplicate_count": 0
+  },
+  {
+    "table_name": "orders",
+    "declared_pk": [
+      "id"
+    ],
+    "pk_validation": {
+      "columns": [
+        "id"
+      ],
+      "total_rows": 1000000,
+      "non_null_rows": 1000000,
+      "null_key_rows": 0,
+      "distinct_keys": 1000000,
+      "duplicate_rows": 0,
+      "uniqueness_pct": 100.0,
+      "result": "PASS"
+    },
+    "unique_validations": [
+      {
+        "columns": [
+          "order_number"
+        ],
+        "total_rows": 1000000,
+        "non_null_rows": 1000000,
+        "null_key_rows": 0,
+        "distinct_keys": 1000000,
+        "duplicate_rows": 0,
+        "uniqueness_pct": 100.0,
+        "result": "PASS"
+      }
+    ],
+    "full_row_duplicate_count": 0
+  },
+  {
+    "table_name": "otp_verifications",
+    "declared_pk": [
+      "id"
+    ],
+    "pk_validation": {
+      "columns": [
+        "id"
+      ],
+      "total_rows": 30,
+      "non_null_rows": 30,
+      "null_key_rows": 0,
+      "distinct_keys": 30,
+      "duplicate_rows": 0,
+      "uniqueness_pct": 100.0,
+      "result": "PASS"
+    },
+    "unique_validations": [],
+    "full_row_duplicate_count": 0
+  },
+  {
+    "table_name": "password_resets",
+    "declared_pk": [
+      "id"
+    ],
+    "pk_validation": {
+      "columns": [
+        "id"
+      ],
+      "total_rows": 10,
+      "non_null_rows": 10,
+      "null_key_rows": 0,
+      "distinct_keys": 10,
+      "duplicate_rows": 0,
+      "uniqueness_pct": 100.0,
+      "result": "PASS"
+    },
+    "unique_validations": [
+      {
+        "columns": [
+          "token_hash"
+        ],
+        "total_rows": 10,
+        "non_null_rows": 10,
+        "null_key_rows": 0,
+        "distinct_keys": 10,
+        "duplicate_rows": 0,
+        "uniqueness_pct": 100.0,
+        "result": "PASS"
+      }
+    ],
+    "full_row_duplicate_count": 0
+  },
+  {
+    "table_name": "payments",
+    "declared_pk": [
+      "id"
+    ],
+    "pk_validation": {
+      "columns": [
+        "id"
+      ],
+      "total_rows": 1000000,
+      "non_null_rows": 1000000,
+      "null_key_rows": 0,
+      "distinct_keys": 1000000,
+      "duplicate_rows": 0,
+      "uniqueness_pct": 100.0,
+      "result": "PASS"
+    },
+    "unique_validations": [],
+    "full_row_duplicate_count": 0
+  },
+  {
+    "table_name": "product_images",
+    "declared_pk": [
+      "id"
+    ],
+    "pk_validation": {
+      "columns": [
+        "id"
+      ],
+      "total_rows": 30,
+      "non_null_rows": 30,
+      "null_key_rows": 0,
+      "distinct_keys": 30,
+      "duplicate_rows": 0,
+      "uniqueness_pct": 100.0,
+      "result": "PASS"
+    },
+    "unique_validations": [],
+    "full_row_duplicate_count": 0
+  },
+  {
+    "table_name": "product_ingredients",
+    "declared_pk": [
+      "id"
+    ],
+    "pk_validation": {
+      "columns": [
+        "id"
+      ],
+      "total_rows": 54,
+      "non_null_rows": 54,
+      "null_key_rows": 0,
+      "distinct_keys": 54,
+      "duplicate_rows": 0,
+      "uniqueness_pct": 100.0,
+      "result": "PASS"
+    },
+    "unique_validations": [
+      {
+        "columns": [
+          "product_id",
+          "ingredient_id"
+        ],
+        "total_rows": 54,
+        "non_null_rows": 54,
+        "null_key_rows": 0,
+        "distinct_keys": 54,
+        "duplicate_rows": 0,
+        "uniqueness_pct": 100.0,
+        "result": "PASS"
+      }
+    ],
+    "full_row_duplicate_count": 0
+  },
+  {
+    "table_name": "product_promotions",
+    "declared_pk": [
+      "id"
+    ],
+    "pk_validation": {
+      "columns": [
+        "id"
+      ],
+      "total_rows": 13,
+      "non_null_rows": 13,
+      "null_key_rows": 0,
+      "distinct_keys": 13,
+      "duplicate_rows": 0,
+      "uniqueness_pct": 100.0,
+      "result": "PASS"
+    },
+    "unique_validations": [
+      {
+        "columns": [
+          "product_id",
+          "promotion_id"
+        ],
+        "total_rows": 13,
+        "non_null_rows": 13,
+        "null_key_rows": 0,
+        "distinct_keys": 13,
+        "duplicate_rows": 0,
+        "uniqueness_pct": 100.0,
+        "result": "PASS"
+      }
+    ],
+    "full_row_duplicate_count": 0
+  },
+  {
+    "table_name": "products",
+    "declared_pk": [
+      "id"
+    ],
+    "pk_validation": {
+      "columns": [
+        "id"
+      ],
+      "total_rows": 20,
+      "non_null_rows": 20,
+      "null_key_rows": 0,
+      "distinct_keys": 20,
+      "duplicate_rows": 0,
+      "uniqueness_pct": 100.0,
+      "result": "PASS"
+    },
+    "unique_validations": [],
+    "full_row_duplicate_count": 0
+  },
+  {
+    "table_name": "promotions",
+    "declared_pk": [
+      "id"
+    ],
+    "pk_validation": {
+      "columns": [
+        "id"
+      ],
+      "total_rows": 5,
+      "non_null_rows": 5,
+      "null_key_rows": 0,
+      "distinct_keys": 5,
+      "duplicate_rows": 0,
+      "uniqueness_pct": 100.0,
+      "result": "PASS"
+    },
+    "unique_validations": [],
+    "full_row_duplicate_count": 0
+  },
+  {
+    "table_name": "purchase_order_items",
+    "declared_pk": [
+      "id"
+    ],
+    "pk_validation": {
+      "columns": [
+        "id"
+      ],
+      "total_rows": 47,
+      "non_null_rows": 47,
+      "null_key_rows": 0,
+      "distinct_keys": 47,
+      "duplicate_rows": 0,
+      "uniqueness_pct": 100.0,
+      "result": "PASS"
+    },
+    "unique_validations": [],
+    "full_row_duplicate_count": 0
+  },
+  {
+    "table_name": "purchase_orders",
+    "declared_pk": [
+      "id"
+    ],
+    "pk_validation": {
+      "columns": [
+        "id"
+      ],
+      "total_rows": 15,
+      "non_null_rows": 15,
+      "null_key_rows": 0,
+      "distinct_keys": 15,
+      "duplicate_rows": 0,
+      "uniqueness_pct": 100.0,
+      "result": "PASS"
+    },
+    "unique_validations": [
+      {
+        "columns": [
+          "po_number"
+        ],
+        "total_rows": 15,
+        "non_null_rows": 15,
+        "null_key_rows": 0,
+        "distinct_keys": 15,
+        "duplicate_rows": 0,
+        "uniqueness_pct": 100.0,
+        "result": "PASS"
+      }
+    ],
+    "full_row_duplicate_count": 0
+  },
+  {
+    "table_name": "referrals",
+    "declared_pk": [
+      "id"
+    ],
+    "pk_validation": {
+      "columns": [
+        "id"
+      ],
+      "total_rows": 1486,
+      "non_null_rows": 1486,
+      "null_key_rows": 0,
+      "distinct_keys": 1486,
+      "duplicate_rows": 0,
+      "uniqueness_pct": 100.0,
+      "result": "PASS"
+    },
+    "unique_validations": [
+      {
+        "columns": [
+          "referred_id"
+        ],
+        "total_rows": 1486,
+        "non_null_rows": 1486,
+        "null_key_rows": 0,
+        "distinct_keys": 1486,
+        "duplicate_rows": 0,
+        "uniqueness_pct": 100.0,
+        "result": "PASS"
+      }
+    ],
+    "full_row_duplicate_count": 0
+  },
+  {
+    "table_name": "refunds",
+    "declared_pk": [
+      "id"
+    ],
+    "pk_validation": {
+      "columns": [
+        "id"
+      ],
+      "total_rows": 10,
+      "non_null_rows": 10,
+      "null_key_rows": 0,
+      "distinct_keys": 10,
+      "duplicate_rows": 0,
+      "uniqueness_pct": 100.0,
+      "result": "PASS"
+    },
+    "unique_validations": [],
+    "full_row_duplicate_count": 0
+  },
+  {
+    "table_name": "reviews",
+    "declared_pk": [
+      "id"
+    ],
+    "pk_validation": {
+      "columns": [
+        "id"
+      ],
+      "total_rows": 748743,
+      "non_null_rows": 748743,
+      "null_key_rows": 0,
+      "distinct_keys": 748743,
+      "duplicate_rows": 0,
+      "uniqueness_pct": 100.0,
+      "result": "PASS"
+    },
+    "unique_validations": [],
+    "full_row_duplicate_count": 0
+  },
+  {
+    "table_name": "settings",
+    "declared_pk": [
+      "id"
+    ],
+    "pk_validation": {
+      "columns": [
+        "id"
+      ],
+      "total_rows": 10,
+      "non_null_rows": 10,
+      "null_key_rows": 0,
+      "distinct_keys": 10,
+      "duplicate_rows": 0,
+      "uniqueness_pct": 100.0,
+      "result": "PASS"
+    },
+    "unique_validations": [
+      {
+        "columns": [
+          "key"
+        ],
+        "total_rows": 10,
+        "non_null_rows": 10,
+        "null_key_rows": 0,
+        "distinct_keys": 10,
+        "duplicate_rows": 0,
+        "uniqueness_pct": 100.0,
+        "result": "PASS"
+      }
+    ],
+    "full_row_duplicate_count": 0
+  },
+  {
+    "table_name": "stock_movements",
+    "declared_pk": [
+      "id"
+    ],
+    "pk_validation": {
+      "columns": [
+        "id"
+      ],
+      "total_rows": 46,
+      "non_null_rows": 46,
+      "null_key_rows": 0,
+      "distinct_keys": 46,
+      "duplicate_rows": 0,
+      "uniqueness_pct": 100.0,
+      "result": "PASS"
+    },
+    "unique_validations": [],
+    "full_row_duplicate_count": 0
+  },
+  {
+    "table_name": "suppliers",
+    "declared_pk": [
+      "id"
+    ],
+    "pk_validation": {
+      "columns": [
+        "id"
+      ],
+      "total_rows": 5,
+      "non_null_rows": 5,
+      "null_key_rows": 0,
+      "distinct_keys": 5,
+      "duplicate_rows": 0,
+      "uniqueness_pct": 100.0,
+      "result": "PASS"
+    },
+    "unique_validations": [],
+    "full_row_duplicate_count": 0
+  },
+  {
+    "table_name": "support_tickets",
+    "declared_pk": [
+      "id"
+    ],
+    "pk_validation": {
+      "columns": [
+        "id"
+      ],
+      "total_rows": 3000,
+      "non_null_rows": 3000,
+      "null_key_rows": 0,
+      "distinct_keys": 3000,
+      "duplicate_rows": 0,
+      "uniqueness_pct": 100.0,
+      "result": "PASS"
+    },
+    "unique_validations": [
+      {
+        "columns": [
+          "ticket_number"
+        ],
+        "total_rows": 3000,
+        "non_null_rows": 3000,
+        "null_key_rows": 0,
+        "distinct_keys": 3000,
+        "duplicate_rows": 0,
+        "uniqueness_pct": 100.0,
+        "result": "PASS"
+      }
+    ],
+    "full_row_duplicate_count": 0
+  },
+  {
+    "table_name": "ticket_messages",
+    "declared_pk": [
+      "id"
+    ],
+    "pk_validation": {
+      "columns": [
+        "id"
+      ],
+      "total_rows": 5218,
+      "non_null_rows": 5218,
+      "null_key_rows": 0,
+      "distinct_keys": 5218,
+      "duplicate_rows": 0,
+      "uniqueness_pct": 100.0,
+      "result": "PASS"
+    },
+    "unique_validations": [],
+    "full_row_duplicate_count": 0
+  },
+  {
+    "table_name": "users",
+    "declared_pk": [
+      "id"
+    ],
+    "pk_validation": {
+      "columns": [
+        "id"
+      ],
+      "total_rows": 20,
+      "non_null_rows": 20,
+      "null_key_rows": 0,
+      "distinct_keys": 20,
+      "duplicate_rows": 0,
+      "uniqueness_pct": 100.0,
+      "result": "PASS"
+    },
+    "unique_validations": [
+      {
+        "columns": [
+          "email"
+        ],
+        "total_rows": 20,
+        "non_null_rows": 20,
+        "null_key_rows": 0,
+        "distinct_keys": 20,
+        "duplicate_rows": 0,
+        "uniqueness_pct": 100.0,
+        "result": "PASS"
+      }
+    ],
+    "full_row_duplicate_count": 0
+  }
+]

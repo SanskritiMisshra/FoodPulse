@@ -1,0 +1,284 @@
+{
+  "orders_summary": {
+    "total_orders": 1000000,
+    "unique_branches_in_orders": 3,
+    "branch_order_counts": {
+      "1": 333872,
+      "2": 333385,
+      "3": 332743
+    },
+    "status_by_order_type": [
+      {
+        "order_type": "delivery",
+        "status": "cancelled",
+        "count": 7
+      },
+      {
+        "order_type": "delivery",
+        "status": "completed",
+        "count": 550233
+      },
+      {
+        "order_type": "delivery",
+        "status": "in_prep",
+        "count": 7
+      },
+      {
+        "order_type": "delivery",
+        "status": "out_for_delivery",
+        "count": 12
+      },
+      {
+        "order_type": "delivery",
+        "status": "ready",
+        "count": 5
+      },
+      {
+        "order_type": "dine_in",
+        "status": "cancelled",
+        "count": 3
+      },
+      {
+        "order_type": "dine_in",
+        "status": "completed",
+        "count": 449717
+      },
+      {
+        "order_type": "dine_in",
+        "status": "in_prep",
+        "count": 4
+      },
+      {
+        "order_type": "dine_in",
+        "status": "out_for_delivery",
+        "count": 6
+      },
+      {
+        "order_type": "dine_in",
+        "status": "ready",
+        "count": 6
+      }
+    ],
+    "revenue_by_status": [
+      {
+        "status": "cancelled",
+        "order_count": 10,
+        "sum_subtotal": 12030.0,
+        "sum_discount": 630.0,
+        "sum_coupon_discount": 370.0,
+        "sum_delivery_fee": 410.0,
+        "sum_tax": 583.0,
+        "sum_total_amount": 12653.0,
+        "completed_at_non_null": 0,
+        "cancellation_reason_non_null": 10
+      },
+      {
+        "status": "completed",
+        "order_count": 999950,
+        "sum_subtotal": 1088953920.0,
+        "sum_discount": 52373730.0,
+        "sum_coupon_discount": 26466066.0,
+        "sum_delivery_fee": 31948000.0,
+        "sum_tax": 53124392.47,
+        "sum_total_amount": 1147560246.47,
+        "completed_at_non_null": 999950,
+        "cancellation_reason_non_null": 0
+      },
+      {
+        "status": "in_prep",
+        "order_count": 11,
+        "sum_subtotal": 12560.0,
+        "sum_discount": 370.0,
+        "sum_coupon_discount": 312.0,
+        "sum_delivery_fee": 420.0,
+        "sum_tax": 612.4,
+        "sum_total_amount": 13280.4,
+        "completed_at_non_null": 0,
+        "cancellation_reason_non_null": 0
+      },
+      {
+        "status": "out_for_delivery",
+        "order_count": 18,
+        "sum_subtotal": 19030.0,
+        "sum_discount": 1100.0,
+        "sum_coupon_discount": 545.5,
+        "sum_delivery_fee": 710.0,
+        "sum_tax": 924.23,
+        "sum_total_amount": 20118.73,
+        "completed_at_non_null": 0,
+        "cancellation_reason_non_null": 0
+      },
+      {
+        "status": "ready",
+        "order_count": 11,
+        "sum_subtotal": 11000.0,
+        "sum_discount": 480.0,
+        "sum_coupon_discount": 100.0,
+        "sum_delivery_fee": 280.0,
+        "sum_tax": 545.0,
+        "sum_total_amount": 11725.0,
+        "completed_at_non_null": 0,
+        "cancellation_reason_non_null": 0
+      }
+    ],
+    "formula_a_exact_match_count": 263768,
+    "formula_a_mismatch_count": 736232,
+    "formula_a_max_abs_diff": 330.0,
+    "formula_b_exact_match_count": 173804,
+    "formula_c_exact_match_count": 1000000,
+    "formula_d_exact_match_count": 263768,
+    "completed_before_placed_count": 0,
+    "dine_in_missing_table_id": 0,
+    "delivery_missing_address_id": 0,
+    "walk_in_null_customer_id": 0,
+    "walk_in_pct": 0.0,
+    "total_customers_master": 5000,
+    "unique_ordering_customers": 5000,
+    "repeat_ordering_customers_all_statuses": 5000,
+    "repeat_rate_all_statuses_pct": 100.0,
+    "unique_completed_customers": 5000,
+    "repeat_completed_customers": 5000
+  },
+  "order_items_reconciliation": {
+    "order_items_row_count": 2498660,
+    "orders_with_items": 1000000,
+    "orders_without_items": 0,
+    "orders_subtotal_match_items": 1000000,
+    "orders_subtotal_mismatch_items": 0,
+    "item_line_formula_mismatch_count": 0,
+    "item_qty_non_positive": 0,
+    "item_unit_price_negative": 0,
+    "sum_gross_item_sales_qty_x_price": 1141384850.0,
+    "sum_item_discount": 52376310.0,
+    "sum_item_subtotal": 1089008540.0,
+    "avg_items_per_order": 2.499,
+    "unit_price_differs_from_catalog_price_rows": 0,
+    "unit_price_matches_catalog_discounted_price_rows": 0
+  },
+  "payments_and_refunds": {
+    "payments_row_count": 1000000,
+    "distinct_orders_in_payments": 1000000,
+    "orders_with_multiple_payments": 0,
+    "max_payments_per_order": 1,
+    "payment_status_counts": {
+      "paid": 999950,
+      "pending": 40,
+      "refunded": 10
+    },
+    "payment_method_counts": {
+      "gateway": 167094,
+      "nagad": 166954,
+      "bkash": 166588,
+      "card": 166519,
+      "cash": 166426,
+      "rocket": 166419
+    },
+    "orders_with_paid_payment": 999950,
+    "paid_amount_matches_order_total": 999950,
+    "paid_amount_mismatches_order_total": 0,
+    "cancelled_orders_with_paid_payment": 0,
+    "completed_orders_without_paid_payment": 0,
+    "refunds_row_count": 10,
+    "refund_status_counts": {
+      "processed": 10
+    },
+    "refund_total_amount": 12653.0
+  },
+  "delivery_diagnostics": {
+    "deliveries_row_count": 550245,
+    "delivery_status_counts": {
+      "delivered": 550233,
+      "on_way": 12
+    },
+    "deliveries_linked_to_dine_in_orders": 0,
+    "delivery_orders_without_delivery_row": 19,
+    "assigned_before_placed_count": 0,
+    "picked_up_before_assigned_count": 0,
+    "delivered_before_picked_up_count": 0,
+    "placed_to_delivered_valid_count": 550233,
+    "placed_to_delivered_mean_min": 45.0,
+    "placed_to_delivered_median_min": 45.0,
+    "placed_to_delivered_min_min": 45.0,
+    "placed_to_delivered_max_min": 45.0,
+    "placed_to_delivered_negative_count": 0,
+    "pickup_to_delivered_mean_min": 20.0,
+    "pickup_to_delivered_median_min": 20.0,
+    "assign_to_pickup_mean_min": 10.0,
+    "assign_to_pickup_median_min": 10.0,
+    "delivery_tracking_row_count": 1650735,
+    "avg_tracking_points_per_tracked_delivery": 3.0,
+    "delivery_zones_count": 5,
+    "delivery_zones_estimated_minutes_values": [
+      "30",
+      "35",
+      "45",
+      "50",
+      "40"
+    ]
+  },
+  "double_counting_simulation": {
+    "true_orders_sum_total_amount": 1147618023.6,
+    "naive_join_orders_x_order_items_sum": 3437661043.54,
+    "inflation_factor_order_items": 2.995,
+    "naive_join_orders_x_status_history_sum": 7530874287.14,
+    "inflation_factor_status_history": 6.562,
+    "naive_join_orders_x_payments_sum": 1147618023.6,
+    "inflation_factor_payments": 1.0,
+    "order_status_history_row_count": 6550136,
+    "order_status_history_avg_events_per_order": 6.55,
+    "order_status_history_status_dist": {
+      "pending": 1000000,
+      "confirmed": 1000000,
+      "in_prep": 999990,
+      "ready": 999979,
+      "completed": 999956,
+      "out_for_delivery": 550245,
+      "delivered": 550233,
+      "served": 449723,
+      "cancelled": 10
+    }
+  },
+  "coupons_reviews_inventory_support": {
+    "coupon_redemptions_row_count": 386527,
+    "orders_with_coupon_id": 386527,
+    "orders_with_coupon_discount_gt0": 386527,
+    "orders_vs_redemptions_discount_mismatch_count": 0,
+    "reviews_row_count": 748743,
+    "reviews_by_order_status": {
+      "completed": 748710,
+      "out_for_delivery": 12,
+      "in_prep": 9,
+      "cancelled": 8,
+      "ready": 4
+    },
+    "orders_with_multiple_reviews": 163314,
+    "ingredients_count": 20,
+    "products_count": 20,
+    "products_with_recipe_rows": 20,
+    "product_ingredients_row_count": 54,
+    "recipe_unit_differs_from_ingredient_unit_count": 0,
+    "stock_movements_row_count": 46,
+    "stock_movements_types": {
+      "in": 26,
+      "out": 10,
+      "adjust": 5,
+      "waste": 5
+    },
+    "stock_movements_ref_types": {
+      "purchase": 26,
+      "manual": 20
+    },
+    "stock_movements_min_date": "2026-01-20 11:00:00",
+    "stock_movements_max_date": "2026-06-08 15:19:25",
+    "purchase_orders_row_count": 15,
+    "purchase_order_items_row_count": 47,
+    "support_tickets_row_count": 3000,
+    "support_tickets_status_counts": {
+      "open": 782,
+      "pending": 766,
+      "resolved": 738,
+      "closed": 714
+    },
+    "support_tickets_with_order_id": 0
+  }
+}

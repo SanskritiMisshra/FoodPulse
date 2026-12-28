@@ -1,0 +1,151 @@
+{
+  "executed_at_utc": "2026-12-28T06:52:44.525225+00:00",
+  "batch": {
+    "batch_id": 4,
+    "status": "COMPLETED",
+    "tables_planned": 17,
+    "tables_completed": 17,
+    "tables_failed": 0,
+    "total_raw_rows": 6195886,
+    "total_staged_rows": 6195886,
+    "total_hard_rejected": 0,
+    "total_soft_flagged": 979463,
+    "c_free_gib_start": 8.558,
+    "c_free_gib_end": 8.565,
+    "d_free_gib_start": 205.009,
+    "d_free_gib_end": 205.477,
+    "duration_sec": 102.238,
+    "table_results": [
+      {
+        "source_table": "orders",
+        "target_table": "stg_orders",
+        "raw_row_count": 1000000,
+        "staged_row_count": 1000000,
+        "hard_rejected_count": 0,
+        "soft_flagged_count": 395196,
+        "soft_quarantined_rows": 6,
+        "reconciled": true,
+        "duration_sec": 38.308,
+        "status": "SUCCESS",
+        "error_message": null
+      },
+      {
+        "source_table": "order_items",
+        "target_table": "stg_order_items",
+        "raw_row_count": 2498660,
+        "staged_row_count": 2498660,
+        "hard_rejected_count": 0,
+        "soft_flagged_count": 0,
+        "soft_quarantined_rows": 0,
+        "reconciled": true,
+        "duration_sec": 30.053,
+        "status": "SUCCESS",
+        "error_message": null
+      },
+      {
+        "source_table": "payments",
+        "target_table": "stg_payments",
+        "raw_row_count": 1000000,
+        "staged_row_count": 1000000,
+        "hard_rejected_count": 0,
+        "soft_flagged_count": 0,
+        "soft_quarantined_rows": 0,
+        "reconciled": true,
+        "duration_sec": 13.84,
+        "status": "SUCCESS",
+        "error_message": null
+      },
+      {
+        "source_table": "refunds",
+        "target_table": "stg_refunds",
+        "raw_row_count": 10,
+        "staged_row_count": 10,
+        "hard_rejected_count": 0,
+        "soft_flagged_count": 0,
+        "soft_quarantined_rows": 0,
+        "reconciled": true,
+        "duration_sec": 0.028,
+        "status": "SUCCESS",
+        "error_message": null
+      },
+      {
+        "source_table": "coupon_redemptions",
+        "target_table": "stg_coupon_redemptions",
+        "raw_row_count": 386527,
+        "staged_row_count": 386527,
+        "hard_rejected_count": 0,
+        "soft_flagged_count": 28995,
+        "soft_quarantined_rows": 0,
+        "reconciled": true,
+        "duration_sec": 4.065,
+        "status": "SUCCESS",
+        "error_message": null
+      },
+      {
+        "source_table": "deliveries",
+        "target_table": "stg_deliveries",
+        "raw_row_count": 550245,
+        "staged_row_count": 550245,
+        "hard_rejected_count": 0,
+        "soft_flagged_count": 550233,
+        "soft_quarantined_rows": 0,
+        "reconciled": true,
+        "duration_sec": 6.871,
+        "status": "SUCCESS",
+        "error_message": null
+      },
+      {
+        "source_table": "reviews",
+        "target_table": "stg_reviews",
+        "raw_row_count": 748743,
+        "staged_row_count": 748743,
+        "hard_rejected_count": 0,
+        "soft_flagged_count": 33,
+        "soft_quarantined_rows": 33,
+        "reconciled": true,
+        "duration_sec": 8.722,
+        "status": "SUCCESS",
+        "error_message": null
+      }
+    ]
+  },
+  "validation": {
+    "batch_id": 4,
+    "all_hard_gates_passed": true,
+    "raw_table_count": 44,
+    "raw_total_rows": 14486962,
+    "raw_immutable_ok": true,
+    "bi_role_blocked_from_staging": true,
+    "staging_pii_columns_found": [],
+    "c_free_gib": 8.565,
+    "d_free_gib": 205.477,
+    "hard_gate_count": 23,
+    "hard_gates_passed": 23,
+    "documented_anomalies_flagged": 9,
+    "financial_checks_passed": 20,
+    "financial_checks_total": 20,
+    "rejection_summary": [
+      {
+        "target_table": "stg_coupons",
+        "rejection_type": "SOFT_QUARANTINE",
+        "rule_code": "STALE_COUPON_USED_COUNT",
+        "severity": "HIGH",
+        "row_count": 6
+      },
+      {
+        "target_table": "stg_orders",
+        "rejection_type": "SOFT_QUARANTINE",
+        "rule_code": "DINE_IN_OUT_FOR_DELIVERY",
+        "severity": "HIGH",
+        "row_count": 6
+      },
+      {
+        "target_table": "stg_reviews",
+        "rejection_type": "SOFT_QUARANTINE",
+        "rule_code": "REVIEW_ON_NON_COMPLETED_ORDER",
+        "severity": "MEDIUM",
+        "row_count": 33
+      }
+    ]
+  }
+}

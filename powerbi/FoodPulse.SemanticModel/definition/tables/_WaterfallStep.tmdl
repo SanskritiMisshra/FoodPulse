@@ -1,0 +1,39 @@
+table _WaterfallStep
+	isHidden
+	lineageTag: 9f1a4e01-73a2-5b20-9012-40c300000100
+
+	column step_order
+		dataType: int64
+		isHidden
+		lineageTag: 9f1a4e01-73a2-5b20-9012-40c300000101
+		summarizeBy: none
+		sourceColumn: step_order
+
+	column step_label
+		dataType: string
+		lineageTag: 9f1a4e01-73a2-5b20-9012-40c300000102
+		summarizeBy: none
+		sourceColumn: step_label
+		sortByColumn: step_order
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _WaterfallStep = m
+		mode: import
+		source =
+				let
+				    Source = #table(
+				        type table [step_order = Int64.Type, step_label = text],
+				        {
+				            {1, "Gross Item Value"},
+				            {2, "Item Discounts"},
+				            {3, "Coupon Discounts"},
+				            {4, "Delivery Fees"},
+				            {5, "Stored VAT (5%)"}
+				        }
+				    )
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+

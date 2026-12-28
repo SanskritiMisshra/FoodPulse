@@ -1,0 +1,11 @@
+status,order_type,order_count,gross_item_value_bdt,item_discounts_bdt,order_subtotal_bdt,coupon_discounts_bdt,net_merch_revenue_bdt,delivery_fees_bdt,vat_tax_bdt,gross_billed_bdt,completed_at_populated,dq_flag
+cancelled,delivery,7,9990.0,390.0,9600.0,220.0,9380.0,410.0,469.0,10259.0,0,OK
+cancelled,dine_in,3,2670.0,240.0,2430.0,150.0,2280.0,0.0,114.0,2394.0,0,OK
+completed,delivery,550233,627463370.0,28780630.0,598682740.0,14556943.5,584125796.5,31948000.0,29206289.74,645280086.24,550233,OK
+completed,dine_in,449717,513864280.0,23593100.0,490271180.0,11909122.5,478362057.5,0.0,23918102.73,502280160.23,449717,OK
+in_prep,delivery,7,9490.0,230.0,9260.0,150.0,9110.0,420.0,455.5,9985.5,0,OK
+in_prep,dine_in,4,3440.0,140.0,3300.0,162.0,3138.0,0.0,156.9,3294.9,0,OK
+out_for_delivery,delivery,12,12390.0,660.0,11730.0,320.0,11410.0,710.0,570.5,12690.5,0,OK
+out_for_delivery,dine_in,6,7740.0,440.0,7300.0,225.5,7074.5,0.0,353.73,7428.23,0,INVALID_CHANNEL_STATUS (6 rows)
+ready,delivery,5,4480.0,120.0,4360.0,50.0,4310.0,280.0,215.5,4805.5,0,OK
+ready,dine_in,6,7000.0,360.0,6640.0,50.0,6590.0,0.0,329.5,6919.5,0,OK

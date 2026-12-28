@@ -1,0 +1,61 @@
+branch_id,product_id,order_lines,units_sold,gross_item_value_bdt,item_discounts_bdt,net_item_subtotal_bdt,branch_name,product_name,category_id,category_name,price,discounted_price,is_seasonal,avg_unit_price_bdt,item_discount_rate_pct,share_of_item_sales_pct
+1,20,41747,83306,26657920.0,2499180.0,24158740.0,Dhanmondi Branch,Caesar Salad with Chicken,5,Healthy Snacks,320.0,290.0,False,320.0,9.38,2.22
+1,18,41821,83702,25110600.0,1674040.0,23436560.0,Dhanmondi Branch,Club Sandwich Deluxe,5,Healthy Snacks,300.0,280.0,False,300.0,6.67,2.15
+1,6,41626,83201,24960300.0,2496030.0,22464270.0,Dhanmondi Branch,Berry Blast Smoothie,2,Smoothies,300.0,270.0,False,300.0,10.0,2.06
+1,8,41949,83643,21747180.0,0.0,21747180.0,Dhanmondi Branch,Green Detox Smoothie,2,Smoothies,260.0,,False,260.0,0.0,2.0
+1,17,41810,83625,20906250.0,0.0,20906250.0,Dhanmondi Branch,Grilled Chicken Sandwich,5,Healthy Snacks,250.0,,False,250.0,0.0,1.92
+1,7,41577,83130,20782500.0,0.0,20782500.0,Dhanmondi Branch,Tropical Mango Smoothie,2,Smoothies,250.0,,True,250.0,0.0,1.91
+1,5,41666,83121,23273880.0,2493630.0,20780250.0,Dhanmondi Branch,Avocado Banana Energy,2,Smoothies,280.0,250.0,False,280.0,10.71,1.91
+1,11,41598,83175,19962000.0,0.0,19962000.0,Dhanmondi Branch,Strawberry Cream Shake,3,Milkshakes,240.0,,False,240.0,0.0,1.83
+1,12,41679,83266,20816500.0,1665320.0,19151180.0,Dhanmondi Branch,Oreo Crunch Shake,3,Milkshakes,250.0,230.0,False,250.0,8.0,1.76
+1,16,41773,83612,18394640.0,0.0,18394640.0,Dhanmondi Branch,Pina Colada Mocktail,4,Mocktails,220.0,,False,220.0,0.0,1.69
+1,4,41681,83343,18335460.0,0.0,18335460.0,Dhanmondi Branch,Green Apple Delight,1,Fresh Juices,220.0,,False,220.0,0.0,1.68
+1,9,41581,83068,18274960.0,0.0,18274960.0,Dhanmondi Branch,Classic Chocolate Shake,3,Milkshakes,220.0,,False,220.0,0.0,1.68
+1,19,41797,83876,16775200.0,0.0,16775200.0,Dhanmondi Branch,Exotic Fruit Bowl,5,Healthy Snacks,200.0,,True,200.0,0.0,1.54
+1,15,41943,84037,15967030.0,0.0,15967030.0,Dhanmondi Branch,Sunrise Citrus Fizz,4,Mocktails,190.0,,False,190.0,0.0,1.47
+1,3,41369,82980,16596000.0,1659600.0,14936400.0,Dhanmondi Branch,Orange Citrus Detox,1,Fresh Juices,200.0,180.0,False,200.0,10.0,1.37
+1,10,41519,82913,16582600.0,1658260.0,14924340.0,Dhanmondi Branch,Vanilla Bean Milkshake,3,Milkshakes,200.0,180.0,False,200.0,10.0,1.37
+1,14,41673,83410,15013800.0,1668200.0,13345600.0,Dhanmondi Branch,Blue Lagoon Mocktail,4,Mocktails,180.0,160.0,False,180.0,11.11,1.23
+1,13,41775,83406,13344960.0,0.0,13344960.0,Dhanmondi Branch,Virgin Mojito,4,Mocktails,160.0,,False,160.0,0.0,1.23
+1,1,41756,83356,15004080.0,1667120.0,13336960.0,Dhanmondi Branch,Pure Mango Splash,1,Fresh Juices,180.0,160.0,True,180.0,11.11,1.22
+1,2,41949,83963,12594450.0,0.0,12594450.0,Dhanmondi Branch,Watermelon Cooler,1,Fresh Juices,150.0,,True,150.0,0.0,1.16
+2,20,41532,83036,26571520.0,2491080.0,24080440.0,Gulshan Branch,Caesar Salad with Chicken,5,Healthy Snacks,320.0,290.0,False,320.0,9.38,2.21
+2,18,41568,83026,24907800.0,1660520.0,23247280.0,Gulshan Branch,Club Sandwich Deluxe,5,Healthy Snacks,300.0,280.0,False,300.0,6.67,2.13
+2,6,41675,83250,24975000.0,2497500.0,22477500.0,Gulshan Branch,Berry Blast Smoothie,2,Smoothies,300.0,270.0,False,300.0,10.0,2.06
+2,8,41659,82864,21544640.0,0.0,21544640.0,Gulshan Branch,Green Detox Smoothie,2,Smoothies,260.0,,False,260.0,0.0,1.98
+2,17,41950,84141,21035250.0,0.0,21035250.0,Gulshan Branch,Grilled Chicken Sandwich,5,Healthy Snacks,250.0,,False,250.0,0.0,1.93
+2,7,41909,83843,20960750.0,0.0,20960750.0,Gulshan Branch,Tropical Mango Smoothie,2,Smoothies,250.0,,True,250.0,0.0,1.92
+2,5,41598,83274,23316720.0,2498220.0,20818500.0,Gulshan Branch,Avocado Banana Energy,2,Smoothies,280.0,250.0,False,280.0,10.71,1.91
+2,11,41475,82854,19884960.0,0.0,19884960.0,Gulshan Branch,Strawberry Cream Shake,3,Milkshakes,240.0,,False,240.0,0.0,1.83
+2,12,41458,82827,20706750.0,1656540.0,19050210.0,Gulshan Branch,Oreo Crunch Shake,3,Milkshakes,250.0,230.0,False,250.0,8.0,1.75
+2,16,41847,83579,18387380.0,0.0,18387380.0,Gulshan Branch,Pina Colada Mocktail,4,Mocktails,220.0,,False,220.0,0.0,1.69
+2,4,41640,83068,18274960.0,0.0,18274960.0,Gulshan Branch,Green Apple Delight,1,Fresh Juices,220.0,,False,220.0,0.0,1.68
+2,9,41478,83038,18268360.0,0.0,18268360.0,Gulshan Branch,Classic Chocolate Shake,3,Milkshakes,220.0,,False,220.0,0.0,1.68
+2,19,41803,83437,16687400.0,0.0,16687400.0,Gulshan Branch,Exotic Fruit Bowl,5,Healthy Snacks,200.0,,True,200.0,0.0,1.53
+2,15,41380,82720,15716800.0,0.0,15716800.0,Gulshan Branch,Sunrise Citrus Fizz,4,Mocktails,190.0,,False,190.0,0.0,1.44
+2,10,41526,82962,16592400.0,1659240.0,14933160.0,Gulshan Branch,Vanilla Bean Milkshake,3,Milkshakes,200.0,180.0,False,200.0,10.0,1.37
+2,3,41442,82828,16565600.0,1656560.0,14909040.0,Gulshan Branch,Orange Citrus Detox,1,Fresh Juices,200.0,180.0,False,200.0,10.0,1.37
+2,13,41891,83562,13369920.0,0.0,13369920.0,Gulshan Branch,Virgin Mojito,4,Mocktails,160.0,,False,160.0,0.0,1.23
+2,14,41728,83341,15001380.0,1666820.0,13334560.0,Gulshan Branch,Blue Lagoon Mocktail,4,Mocktails,180.0,160.0,False,180.0,11.11,1.22
+2,1,41184,82135,14784300.0,1642700.0,13141600.0,Gulshan Branch,Pure Mango Splash,1,Fresh Juices,180.0,160.0,True,180.0,11.11,1.21
+2,2,41761,83439,12515850.0,0.0,12515850.0,Gulshan Branch,Watermelon Cooler,1,Fresh Juices,150.0,,True,150.0,0.0,1.15
+3,20,41477,82911,26531520.0,2487330.0,24044190.0,Banani Branch,Caesar Salad with Chicken,5,Healthy Snacks,320.0,290.0,False,320.0,9.38,2.21
+3,18,41563,82804,24841200.0,1656080.0,23185120.0,Banani Branch,Club Sandwich Deluxe,5,Healthy Snacks,300.0,280.0,False,300.0,6.67,2.13
+3,6,41470,83391,25017300.0,2501730.0,22515570.0,Banani Branch,Berry Blast Smoothie,2,Smoothies,300.0,270.0,False,300.0,10.0,2.07
+3,8,41533,83322,21663720.0,0.0,21663720.0,Banani Branch,Green Detox Smoothie,2,Smoothies,260.0,,False,260.0,0.0,1.99
+3,7,41856,83635,20908750.0,0.0,20908750.0,Banani Branch,Tropical Mango Smoothie,2,Smoothies,250.0,,True,250.0,0.0,1.92
+3,5,41737,83333,23333240.0,2499990.0,20833250.0,Banani Branch,Avocado Banana Energy,2,Smoothies,280.0,250.0,False,280.0,10.71,1.91
+3,17,41479,83177,20794250.0,0.0,20794250.0,Banani Branch,Grilled Chicken Sandwich,5,Healthy Snacks,250.0,,False,250.0,0.0,1.91
+3,11,41489,82823,19877520.0,0.0,19877520.0,Banani Branch,Strawberry Cream Shake,3,Milkshakes,240.0,,False,240.0,0.0,1.83
+3,12,41560,83280,20820000.0,1665600.0,19154400.0,Banani Branch,Oreo Crunch Shake,3,Milkshakes,250.0,230.0,False,250.0,8.0,1.76
+3,16,41733,83584,18388480.0,0.0,18388480.0,Banani Branch,Pina Colada Mocktail,4,Mocktails,220.0,,False,220.0,0.0,1.69
+3,9,41774,83556,18382320.0,0.0,18382320.0,Banani Branch,Classic Chocolate Shake,3,Milkshakes,220.0,,False,220.0,0.0,1.69
+3,4,41457,83194,18302680.0,0.0,18302680.0,Banani Branch,Green Apple Delight,1,Fresh Juices,220.0,,False,220.0,0.0,1.68
+3,19,41484,82686,16537200.0,0.0,16537200.0,Banani Branch,Exotic Fruit Bowl,5,Healthy Snacks,200.0,,True,200.0,0.0,1.52
+3,15,41611,83136,15795840.0,0.0,15795840.0,Banani Branch,Sunrise Citrus Fizz,4,Mocktails,190.0,,False,190.0,0.0,1.45
+3,3,41593,83195,16639000.0,1663900.0,14975100.0,Banani Branch,Orange Citrus Detox,1,Fresh Juices,200.0,180.0,False,200.0,10.0,1.38
+3,10,41213,82528,16505600.0,1650560.0,14855040.0,Banani Branch,Vanilla Bean Milkshake,3,Milkshakes,200.0,180.0,False,200.0,10.0,1.36
+3,1,41924,83856,15094080.0,1677120.0,13416960.0,Banani Branch,Pure Mango Splash,1,Fresh Juices,180.0,160.0,True,180.0,11.11,1.23
+3,13,41636,83131,13300960.0,0.0,13300960.0,Banani Branch,Virgin Mojito,4,Mocktails,160.0,,False,160.0,0.0,1.22
+3,14,41565,83043,14947740.0,1660860.0,13286880.0,Banani Branch,Blue Lagoon Mocktail,4,Mocktails,180.0,160.0,False,180.0,11.11,1.22
+3,2,41589,83188,12478200.0,0.0,12478200.0,Banani Branch,Watermelon Cooler,1,Fresh Juices,150.0,,True,150.0,0.0,1.15

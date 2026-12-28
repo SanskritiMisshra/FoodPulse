@@ -1,0 +1,191 @@
+{
+  "generated_at": "2026-12-27T23:34:25",
+  "total_orders": 1000000,
+  "completed_orders": 999950,
+  "cancelled_orders": 10,
+  "in_flight_orders": 40,
+  "completed_delivery_orders": 550233,
+  "completed_dine_in_orders": 449717,
+  "completed_gross_item_value_bdt": 1141327650.0,
+  "completed_item_discounts_bdt": 52373730.0,
+  "completed_order_subtotal_bdt": 1088953920.0,
+  "completed_coupon_discounts_bdt": 26466066.0,
+  "completed_net_merchandise_revenue_bdt": 1062487854.0,
+  "completed_delivery_fees_bdt": 31948000.0,
+  "completed_net_operating_revenue_bdt": 1094435854.0,
+  "completed_vat_tax_bdt": 53124392.47,
+  "completed_gross_billed_bdt": 1147560246.47,
+  "all_orders_gross_billed_bdt": 1147618023.6,
+  "completed_aov_net_merch_bdt": 1062.54,
+  "completed_aov_gross_billed_bdt": 1147.62,
+  "total_customers": 5000,
+  "statistical_tests": {
+    "branch_order_uniformity_chi2": 1.9575,
+    "branch_order_uniformity_p": 0.3758,
+    "branch_net_merch_aov_anova_f": 1.3245,
+    "branch_net_merch_aov_anova_p": 0.2659,
+    "customer_completed_orders_uniformity_chi2": 4807.96,
+    "customer_completed_orders_uniformity_p": 0.9731,
+    "customer_orders_mean": 199.99,
+    "customer_orders_std": 13.8689,
+    "customer_orders_cv": 0.0693,
+    "payment_method_uniformity_chi2": 2.4853,
+    "payment_method_uniformity_p": 0.7787
+  },
+  "delivery_fee_mismatch": {
+    "completed_delivery_orders": 550233,
+    "orders_billed_50_bdt": 106598,
+    "orders_billed_60_bdt": 443635,
+    "orders_matching_zone_fee": 212027,
+    "pct_matching_zone_fee": 38.53,
+    "sum_billed_delivery_fees_bdt": 31948000.0,
+    "sum_zone_table_implied_fees_bdt": 39933990.0,
+    "net_variance_billed_minus_zone_bdt": -7985990.0
+  },
+  "order_items_rows": 2498660,
+  "completed_order_items_rows": 2498536,
+  "completed_items_gross_check_bdt": 1141327650.0,
+  "completed_items_disc_check_bdt": 52373730.0,
+  "completed_items_subtotal_check_bdt": 1088953920.0,
+  "paid_payments_total_bdt": 1147560246.47,
+  "pending_payments_total_bdt": 45124.13,
+  "refunded_payments_total_bdt": 12653.0,
+  "processed_refunds_bdt": 12653.0,
+  "total_reviews": 748743,
+  "completed_order_reviews": 748710,
+  "non_completed_order_reviews": 33,
+  "overall_avg_rating": 4.3334,
+  "rating_distribution": {
+    "3": 124668,
+    "4": 249793,
+    "5": 374282
+  },
+  "reconciliation_checks": [
+    {
+      "metric_key": "total_orders",
+      "phase0_verified": 1000000,
+      "phase1_computed": 1000000,
+      "difference": 0.0,
+      "status": "PASS"
+    },
+    {
+      "metric_key": "completed_orders",
+      "phase0_verified": 999950,
+      "phase1_computed": 999950,
+      "difference": 0.0,
+      "status": "PASS"
+    },
+    {
+      "metric_key": "cancelled_orders",
+      "phase0_verified": 10,
+      "phase1_computed": 10,
+      "difference": 0.0,
+      "status": "PASS"
+    },
+    {
+      "metric_key": "in_flight_orders",
+      "phase0_verified": 40,
+      "phase1_computed": 40,
+      "difference": 0.0,
+      "status": "PASS"
+    },
+    {
+      "metric_key": "order_items_rows",
+      "phase0_verified": 2498660,
+      "phase1_computed": 2498660,
+      "difference": 0.0,
+      "status": "PASS"
+    },
+    {
+      "metric_key": "completed_gross_item_value_bdt",
+      "phase0_verified": 1141327650.0,
+      "phase1_computed": 1141327650.0,
+      "difference": 0.0,
+      "status": "PASS"
+    },
+    {
+      "metric_key": "completed_item_discounts_bdt",
+      "phase0_verified": 52373730.0,
+      "phase1_computed": 52373730.0,
+      "difference": 0.0,
+      "status": "PASS"
+    },
+    {
+      "metric_key": "completed_order_subtotal_bdt",
+      "phase0_verified": 1088953920.0,
+      "phase1_computed": 1088953920.0,
+      "difference": 0.0,
+      "status": "PASS"
+    },
+    {
+      "metric_key": "completed_coupon_discounts_bdt",
+      "phase0_verified": 26466066.0,
+      "phase1_computed": 26466066.0,
+      "difference": 0.0,
+      "status": "PASS"
+    },
+    {
+      "metric_key": "completed_net_merchandise_revenue_bdt",
+      "phase0_verified": 1062487854.0,
+      "phase1_computed": 1062487854.0,
+      "difference": 0.0,
+      "status": "PASS"
+    },
+    {
+      "metric_key": "completed_delivery_fees_bdt",
+      "phase0_verified": 31948000.0,
+      "phase1_computed": 31948000.0,
+      "difference": 0.0,
+      "status": "PASS"
+    },
+    {
+      "metric_key": "completed_net_operating_revenue_bdt",
+      "phase0_verified": 1094435854.0,
+      "phase1_computed": 1094435854.0,
+      "difference": 0.0,
+      "status": "PASS"
+    },
+    {
+      "metric_key": "completed_vat_tax_bdt",
+      "phase0_verified": 53124392.47,
+      "phase1_computed": 53124392.47,
+      "difference": 0.0,
+      "status": "PASS"
+    },
+    {
+      "metric_key": "completed_gross_billed_bdt",
+      "phase0_verified": 1147560246.47,
+      "phase1_computed": 1147560246.47,
+      "difference": 0.0,
+      "status": "PASS"
+    },
+    {
+      "metric_key": "all_orders_gross_billed_bdt",
+      "phase0_verified": 1147618023.6,
+      "phase1_computed": 1147618023.6,
+      "difference": 0.0,
+      "status": "PASS"
+    },
+    {
+      "metric_key": "processed_refunds_bdt",
+      "phase0_verified": 12653.0,
+      "phase1_computed": 12653.0,
+      "difference": 0.0,
+      "status": "PASS"
+    },
+    {
+      "metric_key": "total_customers",
+      "phase0_verified": 5000,
+      "phase1_computed": 5000,
+      "difference": 0.0,
+      "status": "PASS"
+    },
+    {
+      "metric_key": "total_reviews",
+      "phase0_verified": 748743,
+      "phase1_computed": 748743,
+      "difference": 0.0,
+      "status": "PASS"
+    }
+  ]
+}

@@ -1,0 +1,255 @@
+table fact_order
+	lineageTag: 0c406a0a-f01c-5642-8a2f-ba618adf4434
+
+	column order_id
+		dataType: int64
+		isHidden
+		isKey
+		lineageTag: 37b2679a-0a75-5a54-96ca-922ba0bdf7ab
+		summarizeBy: none
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column placed_date_key
+		dataType: int64
+		isHidden
+		lineageTag: c6a8eff8-2b57-5a29-90df-99edaa310bbb
+		summarizeBy: none
+		sourceColumn: placed_date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column completed_date_key
+		dataType: int64
+		isHidden
+		lineageTag: 3b968d08-4dcb-55b9-9ef0-a6d833c4015a
+		summarizeBy: none
+		sourceColumn: completed_date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column branch_sk
+		dataType: int64
+		isHidden
+		lineageTag: 23b184b1-f520-5fec-9788-f6c75a1f8c12
+		summarizeBy: none
+		sourceColumn: branch_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_sk
+		dataType: int64
+		isHidden
+		lineageTag: 849e39fd-86e1-505d-92d4-404029606ef9
+		summarizeBy: none
+		sourceColumn: customer_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column zone_sk
+		dataType: int64
+		isHidden
+		lineageTag: 574d6ad7-0662-594a-9151-a7871ee9a1f7
+		summarizeBy: none
+		sourceColumn: zone_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column coupon_sk
+		dataType: int64
+		isHidden
+		lineageTag: 4a580c71-8d74-5045-b757-86ba4899a121
+		summarizeBy: none
+		sourceColumn: coupon_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_type
+		dataType: string
+		lineageTag: 0714961e-5552-580f-b552-b38d9d547691
+		summarizeBy: none
+		sourceColumn: order_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_status
+		dataType: string
+		lineageTag: e24f13fd-cd3e-5806-b796-e4fedf3b30ad
+		summarizeBy: none
+		sourceColumn: order_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_completed
+		dataType: boolean
+		isHidden
+		lineageTag: 7fe6c412-90cb-5833-af85-4a47095f917f
+		summarizeBy: none
+		sourceColumn: is_completed
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_cancelled
+		dataType: boolean
+		isHidden
+		lineageTag: 59b9f7b7-cf19-511c-87e6-87b6a532e5ff
+		summarizeBy: none
+		sourceColumn: is_cancelled
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_in_flight
+		dataType: boolean
+		isHidden
+		lineageTag: a0ee8ca8-0ffb-528a-b559-082220c7993d
+		summarizeBy: none
+		sourceColumn: is_in_flight
+
+		annotation SummarizationSetBy = Automatic
+
+	column item_line_count
+		dataType: int64
+		isHidden
+		lineageTag: 19104b49-91ca-5119-9138-d303e6a8ea8c
+		summarizeBy: none
+		sourceColumn: item_line_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_units
+		dataType: int64
+		isHidden
+		lineageTag: 633ab791-86f5-51ec-9e4d-e67ed1cc8cd4
+		summarizeBy: none
+		sourceColumn: total_units
+
+		annotation SummarizationSetBy = Automatic
+
+	column gross_item_value_bdt
+		dataType: decimal
+		isHidden
+		formatString: "৳"#,0.00;-"৳"#,0.00;"৳"0.00
+		lineageTag: 916807ed-eee7-5c94-ab37-cb0a85ba238e
+		summarizeBy: none
+		sourceColumn: gross_item_value_bdt
+
+		annotation SummarizationSetBy = Automatic
+
+	column item_discount_bdt
+		dataType: decimal
+		isHidden
+		formatString: "৳"#,0.00;-"৳"#,0.00;"৳"0.00
+		lineageTag: f643c044-b871-5498-b162-7d6a1af99c13
+		summarizeBy: none
+		sourceColumn: item_discount_bdt
+
+		annotation SummarizationSetBy = Automatic
+
+	column subtotal_bdt
+		dataType: decimal
+		isHidden
+		formatString: "৳"#,0.00;-"৳"#,0.00;"৳"0.00
+		lineageTag: 96bdf26e-4d1b-5108-b14e-97838fa24b34
+		summarizeBy: none
+		sourceColumn: subtotal_bdt
+
+		annotation SummarizationSetBy = Automatic
+
+	column coupon_discount_bdt
+		dataType: decimal
+		isHidden
+		formatString: "৳"#,0.00;-"৳"#,0.00;"৳"0.00
+		lineageTag: 4e153b08-7029-5b67-a210-1cb78fc53985
+		summarizeBy: none
+		sourceColumn: coupon_discount_bdt
+
+		annotation SummarizationSetBy = Automatic
+
+	column net_merchandise_revenue_bdt
+		dataType: decimal
+		isHidden
+		formatString: "৳"#,0.00;-"৳"#,0.00;"৳"0.00
+		lineageTag: ea33dbac-9d62-5a82-b967-b138c08f3954
+		summarizeBy: none
+		sourceColumn: net_merchandise_revenue_bdt
+
+		annotation SummarizationSetBy = Automatic
+
+	column delivery_fee_bdt
+		dataType: decimal
+		isHidden
+		formatString: "৳"#,0.00;-"৳"#,0.00;"৳"0.00
+		lineageTag: bf297142-21ea-5c9e-8a6e-809fd0dc174b
+		summarizeBy: none
+		sourceColumn: delivery_fee_bdt
+
+		annotation SummarizationSetBy = Automatic
+
+	column net_operating_revenue_bdt
+		dataType: decimal
+		isHidden
+		formatString: "৳"#,0.00;-"৳"#,0.00;"৳"0.00
+		lineageTag: 0323b68a-1605-5555-8fe7-4bfdc1dc29e6
+		summarizeBy: none
+		sourceColumn: net_operating_revenue_bdt
+
+		annotation SummarizationSetBy = Automatic
+
+	column stored_vat_bdt
+		dataType: decimal
+		isHidden
+		formatString: "৳"#,0.00;-"৳"#,0.00;"৳"0.00
+		lineageTag: c0dbd9a3-bf60-5676-a473-c06c3b43796c
+		summarizeBy: none
+		sourceColumn: stored_vat_bdt
+
+		annotation SummarizationSetBy = Automatic
+
+	column gross_customer_billed_bdt
+		dataType: decimal
+		isHidden
+		formatString: "৳"#,0.00;-"৳"#,0.00;"৳"0.00
+		lineageTag: 5240f753-3c78-5b0e-84ad-a50f11276889
+		summarizeBy: none
+		sourceColumn: gross_customer_billed_bdt
+
+		annotation SummarizationSetBy = Automatic
+
+	column dq_invalid_channel_status
+		dataType: boolean
+		lineageTag: a722607d-ed4e-5151-942e-ff3ca66f2292
+		summarizeBy: none
+		sourceColumn: dq_invalid_channel_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column dq_delivery_fee_zone_mismatch
+		dataType: boolean
+		lineageTag: 28f5e540-f3af-5fa9-ade8-4f0659ac90dc
+		summarizeBy: none
+		sourceColumn: dq_delivery_fee_zone_mismatch
+
+		annotation SummarizationSetBy = Automatic
+
+	column dq_dine_in_freedel_coupon
+		dataType: boolean
+		lineageTag: f46c6925-ea19-5d0a-896a-ec3efa881cba
+		summarizeBy: none
+		sourceColumn: dq_dine_in_freedel_coupon
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_order = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "foodpulse"),
+				    Nav = Source{[Schema="analytics", Item="fact_order"]}[Data],
+				    SelectedCols = Table.SelectColumns(Nav, {"order_id","placed_date_key","completed_date_key","branch_sk","customer_sk","zone_sk","coupon_sk","order_type","order_status","is_completed","is_cancelled","is_in_flight","item_line_count","total_units","gross_item_value_bdt","item_discount_bdt","subtotal_bdt","coupon_discount_bdt","net_merchandise_revenue_bdt","delivery_fee_bdt","net_operating_revenue_bdt","stored_vat_bdt","gross_customer_billed_bdt","dq_invalid_channel_status","dq_delivery_fee_zone_mismatch","dq_dine_in_freedel_coupon"}),
+				    Typed = Table.TransformColumnTypes(SelectedCols, {{"gross_item_value_bdt", Currency.Type},{"item_discount_bdt", Currency.Type},{"subtotal_bdt", Currency.Type},{"coupon_discount_bdt", Currency.Type},{"net_merchandise_revenue_bdt", Currency.Type},{"delivery_fee_bdt", Currency.Type},{"net_operating_revenue_bdt", Currency.Type},{"stored_vat_bdt", Currency.Type},{"gross_customer_billed_bdt", Currency.Type}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

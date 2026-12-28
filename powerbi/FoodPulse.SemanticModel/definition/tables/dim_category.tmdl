@@ -1,0 +1,76 @@
+table dim_category
+	lineageTag: 625529a2-5aba-5e55-9f45-6965f5492f6f
+
+	column category_sk
+		dataType: int64
+		isHidden
+		isKey
+		lineageTag: fcd80dde-b41a-596c-8112-dd96bb2c2d96
+		summarizeBy: none
+		sourceColumn: category_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column category_name
+		dataType: string
+		lineageTag: cf215e67-6012-53d2-89dd-1b00f88ac288
+		summarizeBy: none
+		sourceColumn: category_name
+		sortByColumn: display_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column description
+		dataType: string
+		lineageTag: 887e0174-9b88-5e2f-a309-0a55303414a5
+		summarizeBy: none
+		sourceColumn: description
+
+		annotation SummarizationSetBy = Automatic
+
+	column display_order
+		dataType: int64
+		isHidden
+		lineageTag: fe4dc86b-f72e-5305-8c0e-7b9751105335
+		summarizeBy: none
+		sourceColumn: display_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_active
+		dataType: boolean
+		lineageTag: cec3f435-b32d-5eb9-8c09-c8648c5875ea
+		summarizeBy: none
+		sourceColumn: is_active
+
+		annotation SummarizationSetBy = Automatic
+
+	column category_bk
+		dataType: int64
+		formatString: 0
+		lineageTag: 639258a7-5e85-432a-9638-4deef8e66a12
+		summarizeBy: none
+		sourceColumn: category_bk
+
+		annotation SummarizationSetBy = Automatic
+
+	column _loaded_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 8c6b062d-fe90-44c9-9b31-de3e0074f706
+		summarizeBy: none
+		sourceColumn: _loaded_at
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_category = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "foodpulse"),
+				    Nav = Source{[Schema="analytics", Item="dim_category"]}[Data]
+				in
+				    Nav
+
+	annotation PBI_ResultType = Table
+

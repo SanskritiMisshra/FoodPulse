@@ -1,0 +1,378 @@
+table _Measures
+	lineageTag: 0a3eab27-605c-5c46-99ea-c8be532a9029
+
+	/// Count of completed orders (authoritative order_status = completed).
+	measure 'Completed Orders' = CALCULATE(COUNTROWS(fact_order), fact_order[is_completed] = TRUE())
+		formatString: #,0
+		displayFolder: 01 Executive KPIs
+		lineageTag: cf813d2d-df03-5858-9374-0b96e26962d7
+
+	/// Total orders across all statuses (completed, in-flight, and cancelled).
+	measure 'Total Orders (All)' = COUNTROWS(fact_order)
+		formatString: #,0
+		displayFolder: 01 Executive KPIs
+		lineageTag: c79550e8-7c1f-5c32-af12-44210d58bbfb
+
+	/// Orders currently in non-terminal in-flight statuses (pending payments).
+	measure 'In-Flight Orders' = CALCULATE(COUNTROWS(fact_order), fact_order[is_in_flight] = TRUE())
+		formatString: #,0
+		displayFolder: 01 Executive KPIs
+		lineageTag: 09978beb-6b99-584a-8e53-124473513c39
+
+	/// Orders with authoritative order_status = cancelled.
+	measure 'Cancelled Orders' = CALCULATE(COUNTROWS(fact_order), fact_order[is_cancelled] = TRUE())
+		formatString: #,0
+		displayFolder: 01 Executive KPIs
+		lineageTag: 664e9d21-7264-5a77-ba5c-5b2200fd326d
+
+	/// Share of all orders reaching completed status.
+	measure 'Order Completion Rate' = DIVIDE([Completed Orders], [Total Orders (All)])
+		formatString: 0.00%
+		displayFolder: 01 Executive KPIs
+		lineageTag: 33cdf62f-fc66-56c9-9f0a-ea99a152c590
+
+	/// Share of all orders in cancelled status.
+	measure 'Order Cancellation Rate' = DIVIDE([Cancelled Orders], [Total Orders (All)])
+		formatString: 0.0000%
+		displayFolder: 01 Executive KPIs
+		lineageTag: 09f5c3fa-cac1-56fe-9311-a978a0ed65a5
+
+	/// Completed-order Average Order Value based on Net Merchandise Revenue (BDT).
+	measure 'Average Order Value' = DIVIDE([Net Merchandise Revenue], [Completed Orders])
+		formatString: "৳"#,0.00;-"৳"#,0.00;"৳"0.00
+		displayFolder: 01 Executive KPIs
+		lineageTag: d1846cd4-44c5-567e-823d-e667f85cfb96
+
+	/// Completed-order Average Order Value based on Gross Customer Billed (incl. delivery fee & VAT).
+	measure 'Average Order Value (Gross Billed)' = DIVIDE([Gross Customer Billed], [Completed Orders])
+		formatString: "৳"#,0.00;-"৳"#,0.00;"৳"0.00
+		displayFolder: 01 Executive KPIs
+		lineageTag: 7830e693-9d95-550e-9fc2-edc2ceced468
+
+	/// Total menu item units sold on completed orders (from fact_order_item).
+	measure 'Units Sold' = CALCULATE(SUM(fact_order_item[quantity]), fact_order_item[is_completed_order] = TRUE())
+		formatString: #,0
+		displayFolder: 01 Executive KPIs
+		lineageTag: fef1d0b2-8aac-57ce-98d2-e9eeb948e10f
+
+	/// Share of completed orders fulfilled via delivery channel.
+	measure 'Delivery Share %' = DIVIDE(CALCULATE([Completed Orders], fact_order[order_type] = "delivery"), [Completed Orders])
+		formatString: 0.00%
+		displayFolder: 01 Executive KPIs
+		lineageTag: 27742dd4-d1d1-5394-ac08-bc99b00bad21
+
+	/// Pre-discount gross menu value across completed orders (BDT).
+	measure 'Gross Item Value' = CALCULATE(SUM(fact_order[gross_item_value_bdt]), fact_order[is_completed] = TRUE())
+		formatString: "৳"#,0.00;-"৳"#,0.00;"৳"0.00
+		displayFolder: 02 Financial Pipeline
+		lineageTag: 96ad9936-b6fd-58fd-9a76-2df98172ba98
+
+	/// Item-level catalog discounts on completed orders (already deducted to form Order Subtotal).
+	measure 'Item Discounts' = CALCULATE(SUM(fact_order[item_discount_bdt]), fact_order[is_completed] = TRUE())
+		formatString: "৳"#,0.00;-"৳"#,0.00;"৳"0.00
+		displayFolder: 02 Financial Pipeline
+		lineageTag: fc3dcf98-a044-5984-bdbe-aea80ead9048
+
+	/// Completed order subtotal = Gross Item Value - Item Discounts (BDT).
+	measure 'Order Subtotal' = CALCULATE(SUM(fact_order[subtotal_bdt]), fact_order[is_completed] = TRUE())
+		formatString: "৳"#,0.00;-"৳"#,0.00;"৳"0.00
+		displayFolder: 02 Financial Pipeline
+		lineageTag: 11e60f1c-ec80-5658-8093-42117554bbc8
+
+	/// Order-level coupon discounts on completed orders (incl. FREEDEL fixed 50 BDT discount).
+	measure 'Coupon Discounts' = CALCULATE(SUM(fact_order[coupon_discount_bdt]), fact_order[is_completed] = TRUE())
+		formatString: "৳"#,0.00;-"৳"#,0.00;"৳"0.00
+		displayFolder: 02 Financial Pipeline
+		lineageTag: 72d1edda-0366-5222-a67a-1d04301ed228
+
+	/// Primary net food/beverage sales KPI = Order Subtotal - Coupon Discounts (BDT).
+	measure 'Net Merchandise Revenue' = CALCULATE(SUM(fact_order[net_merchandise_revenue_bdt]), fact_order[is_completed] = TRUE())
+		formatString: "৳"#,0.00;-"৳"#,0.00;"৳"0.00
+		displayFolder: 02 Financial Pipeline
+		lineageTag: 25c28de0-0715-5f35-99aa-c8c814d6024b
+
+	/// Delivery fees collected on completed delivery orders (capped at 60 BDT in Zones 3-5).
+	measure 'Delivery Fees' = CALCULATE(SUM(fact_order[delivery_fee_bdt]), fact_order[is_completed] = TRUE())
+		formatString: "৳"#,0.00;-"৳"#,0.00;"৳"0.00
+		displayFolder: 02 Financial Pipeline
+		lineageTag: 9d121a47-992b-56d1-87fd-e594524f9b95
+
+	/// Pre-tax operating revenue = Net Merchandise Revenue + Delivery Fees (BDT).
+	measure 'Net Operating Revenue' = CALCULATE(SUM(fact_order[net_operating_revenue_bdt]), fact_order[is_completed] = TRUE())
+		formatString: "৳"#,0.00;-"৳"#,0.00;"৳"0.00
+		displayFolder: 02 Financial Pipeline
+		lineageTag: bf6631b4-0856-5efb-8bc3-13aed2b1d088
+
+	/// Authoritative stored 5% VAT from staging (never recomputed with ROUND).
+	measure VAT = CALCULATE(SUM(fact_order[stored_vat_bdt]), fact_order[is_completed] = TRUE())
+		formatString: "৳"#,0.00;-"৳"#,0.00;"৳"0.00
+		displayFolder: 02 Financial Pipeline
+		lineageTag: 0aa0938f-40e5-51d7-b0fb-9ca0b2b3783a
+
+	/// Gross customer billed total on completed orders = Net Operating Revenue + VAT (reconciles to Paid Payments).
+	measure 'Gross Customer Billed' = CALCULATE(SUM(fact_order[gross_customer_billed_bdt]), fact_order[is_completed] = TRUE())
+		formatString: "৳"#,0.00;-"৳"#,0.00;"৳"0.00
+		displayFolder: 02 Financial Pipeline
+		lineageTag: b3ec22a6-60e8-53dc-a9d6-ee4a6dc83bc2
+
+	/// Gross billed across all 1,000,000 orders including in-flight and cancelled orders.
+	measure 'All-Orders Gross Billed' = SUM(fact_order[gross_customer_billed_bdt])
+		formatString: "৳"#,0.00;-"৳"#,0.00;"৳"0.00
+		displayFolder: 02 Financial Pipeline
+		lineageTag: 30549180-09ee-55f6-af7a-d59fe6cff4ee
+
+	/// Item discounts across all 1,000,000 orders.
+	measure 'All-Orders Item Discounts' = SUM(fact_order[item_discount_bdt])
+		formatString: "৳"#,0.00;-"৳"#,0.00;"৳"0.00
+		displayFolder: 02 Financial Pipeline
+		lineageTag: d09a1151-3203-5558-a5f7-15dbff396b46
+
+	/// Coupon discounts across all 1,000,000 orders.
+	measure 'All-Orders Coupon Discounts' = SUM(fact_order[coupon_discount_bdt])
+		formatString: "৳"#,0.00;-"৳"#,0.00;"৳"0.00
+		displayFolder: 02 Financial Pipeline
+		lineageTag: 372b1726-d48b-551b-a9cf-133d5cadbd22
+
+	/// Average completed Net Merchandise Revenue per active order day (safe across partial months).
+	measure 'Avg Daily Net Merchandise Revenue' = DIVIDE([Net Merchandise Revenue], CALCULATE(DISTINCTCOUNT(fact_order[placed_date_key]), fact_order[is_completed] = TRUE()))
+		formatString: "৳"#,0.00;-"৳"#,0.00;"৳"0.00
+		displayFolder: 02 Financial Pipeline
+		lineageTag: 8da8fd41-72ef-5bf0-b31d-5094b5a751a5
+
+	/// Month-over-Month Net Merchandise growth restricted strictly to consecutive complete months (BLANK for partial Jan/Jun 2026).
+	measure 'MoM Net Merchandise Growth %' =
+			VAR IsCurrComplete =
+			    HASONEVALUE(dim_date[year_month])
+			        && MINX(dim_date, INT(dim_date[is_complete_order_month])) = 1
+			VAR PrevRev =
+			    CALCULATE(
+			        [Net Merchandise Revenue],
+			        DATEADD(dim_date[full_date], -1, MONTH)
+			    )
+			VAR IsPrevComplete =
+			    CALCULATE(
+			        MINX(dim_date, INT(dim_date[is_complete_order_month])),
+			        DATEADD(dim_date[full_date], -1, MONTH)
+			    ) = 1
+			RETURN
+			    IF(
+			        IsCurrComplete && IsPrevComplete && NOT ISBLANK(PrevRev) && PrevRev > 0,
+			        DIVIDE([Net Merchandise Revenue] - PrevRev, PrevRev),
+			        BLANK()
+			    )
+		formatString: 0.00%
+		displayFolder: 02 Financial Pipeline
+		lineageTag: c43b871f-6e08-540f-a28e-3cbc7623237d
+
+	/// Item-grain completed Gross Item Value from fact_order_item (safe for product/category slicing).
+	measure 'Product Gross Item Value' = CALCULATE(SUM(fact_order_item[gross_item_value_bdt]), fact_order_item[is_completed_order] = TRUE())
+		formatString: "৳"#,0.00;-"৳"#,0.00;"৳"0.00
+		displayFolder: 03 Product & Menu
+		lineageTag: df34190b-f2a7-5b80-bfc7-b967e7c927bf
+
+	/// Item-grain completed Item Discounts from fact_order_item.
+	measure 'Product Item Discounts' = CALCULATE(SUM(fact_order_item[item_discount_bdt]), fact_order_item[is_completed_order] = TRUE())
+		formatString: "৳"#,0.00;-"৳"#,0.00;"৳"0.00
+		displayFolder: 03 Product & Menu
+		lineageTag: c3cdeb4b-2af7-561d-8c8f-4f42501f38ea
+
+	/// Item-grain completed Line Subtotal from fact_order_item (reconciles to Order Subtotal).
+	measure 'Product Line Subtotal' = CALCULATE(SUM(fact_order_item[line_subtotal_bdt]), fact_order_item[is_completed_order] = TRUE())
+		formatString: "৳"#,0.00;-"৳"#,0.00;"৳"0.00
+		displayFolder: 03 Product & Menu
+		lineageTag: 38b6b5b1-457f-58b0-be0f-09cd6fe33b8e
+
+	/// Count of completed order item lines.
+	measure 'Product Order Lines' = CALCULATE(COUNTROWS(fact_order_item), fact_order_item[is_completed_order] = TRUE())
+		formatString: #,0
+		displayFolder: 03 Product & Menu
+		lineageTag: 3270fe0e-915e-58e8-bf93-00b3e405f31d
+
+	/// Product share of total completed line subtotal across all products.
+	measure 'Category Subtotal Share %' = DIVIDE([Product Line Subtotal], CALCULATE([Product Line Subtotal], ALL(dim_product)))
+		formatString: 0.00%
+		displayFolder: 03 Product & Menu
+		lineageTag: aa614e1f-805e-5efa-a3ab-3fb3f836334b
+
+	/// Total payment transaction amount in current filter context (all payment statuses).
+	measure 'Payment Amount' = SUM(fact_payment[payment_amount_bdt])
+		formatString: "৳"#,0.00;-"৳"#,0.00;"৳"0.00
+		displayFolder: 04 Payments & Refunds
+		lineageTag: e46f6902-e5bb-51d3-ba6c-4ad7d14c0b79
+
+	/// Settled paid payment amount (reconciles 0.00 BDT to completed Gross Customer Billed).
+	measure 'Paid Payment Amount' = CALCULATE(SUM(fact_payment[payment_amount_bdt]), fact_payment[is_paid] = TRUE())
+		formatString: "৳"#,0.00;-"৳"#,0.00;"৳"0.00
+		displayFolder: 04 Payments & Refunds
+		lineageTag: e3b325a9-b299-5efa-972a-e0087326c9e1
+
+	/// Unpaid pending payment amount for in-flight orders.
+	measure 'Pending Payment Amount' = CALCULATE(SUM(fact_payment[payment_amount_bdt]), fact_payment[is_pending] = TRUE())
+		formatString: "৳"#,0.00;-"৳"#,0.00;"৳"0.00
+		displayFolder: 04 Payments & Refunds
+		lineageTag: c9ed6979-e309-53fd-bf55-a809965ddb78
+
+	/// Payment amount for refunded transactions (never subtracted from Paid Payment Amount).
+	measure 'Refunded Payment Amount' = CALCULATE(SUM(fact_payment[payment_amount_bdt]), fact_payment[is_refunded] = TRUE())
+		formatString: "৳"#,0.00;-"৳"#,0.00;"৳"0.00
+		displayFolder: 04 Payments & Refunds
+		lineageTag: 898c2edc-60b9-5ca3-83da-06d4803c2931
+
+	/// Total processed refund amount from pre-aggregated stg_refunds.
+	measure 'Refund Amount' = SUM(fact_payment[processed_refund_amount_bdt])
+		formatString: "৳"#,0.00;-"৳"#,0.00;"৳"0.00
+		displayFolder: 04 Payments & Refunds
+		lineageTag: 34beb1a4-e536-5dd7-9640-75d8383ec6d3
+
+	/// Count of payment transaction rows in fact_payment.
+	measure 'Payment Transactions' = COUNTROWS(fact_payment)
+		formatString: #,0
+		displayFolder: 04 Payments & Refunds
+		lineageTag: 92e58052-196f-5c08-bfb7-85b4fd481663
+
+	/// Share of paid volume settled via card, mobile wallets (bKash/Nagad/Rocket), or gateway.
+	measure 'Digital Payment Share %' = DIVIDE(CALCULATE([Paid Payment Amount], dim_payment_method[is_digital_payment] = TRUE()), [Paid Payment Amount])
+		formatString: 0.00%
+		displayFolder: 04 Payments & Refunds
+		lineageTag: 921ed456-037a-5694-8e22-7efb39bec092
+
+	/// Actual completed orders redeeming a coupon (replaces stale coupons.used_count).
+	measure 'Coupon Redemptions (Completed)' = CALCULATE([Completed Orders], dim_coupon[is_unknown_sentinel] = FALSE())
+		formatString: #,0
+		displayFolder: 05 Coupons & Discounts
+		lineageTag: 62f26ac1-000e-5096-a70a-8e363759699c
+
+	/// All orders redeeming a coupon across all statuses.
+	measure 'Coupon Redemptions (All)' = CALCULATE([Total Orders (All)], dim_coupon[is_unknown_sentinel] = FALSE())
+		formatString: #,0
+		displayFolder: 05 Coupons & Discounts
+		lineageTag: 654f93c9-2ba0-5d66-a427-0bb97f3b81f5
+
+	/// Completed fixed 50.00 BDT FREEDEL coupon discounts applied to dine_in orders (0.00 BDT delivery fee).
+	measure 'FREEDEL Dine-In Leakage (BDT)' = CALCULATE([Coupon Discounts], fact_order[dq_dine_in_freedel_coupon] = TRUE())
+		formatString: "৳"#,0.00;-"৳"#,0.00;"৳"0.00
+		displayFolder: 05 Coupons & Discounts
+		lineageTag: 92d11ab9-df4b-5c8c-bb5b-6b305f690c4e
+
+	/// Average coupon discount per completed coupon-redeemed order.
+	measure 'Avg Coupon Discount' = DIVIDE([Coupon Discounts], [Coupon Redemptions (Completed)])
+		formatString: "৳"#,0.00;-"৳"#,0.00;"৳"0.00
+		displayFolder: 05 Coupons & Discounts
+		lineageTag: 63dc6183-3936-5ddb-91a0-da87e58b06e0
+
+	/// Count of product reviews linked to completed orders.
+	measure 'Review Count' = CALCULATE(COUNTROWS(fact_review), fact_review[is_completed_order_review] = TRUE())
+		formatString: #,0
+		displayFolder: 06 Customer Feedback
+		lineageTag: b1fcf968-7699-510b-95e7-9d4067b0cc48
+
+	/// Total product reviews including non-completed-order reviews.
+	measure 'Review Count (All)' = COUNTROWS(fact_review)
+		formatString: #,0
+		displayFolder: 06 Customer Feedback
+		lineageTag: c99175ec-2115-58e3-813f-5d2d9d88c9d3
+
+	/// Flagged reviews linked to in-flight or cancelled orders (33 rows).
+	measure 'Non-Completed Order Reviews' = CALCULATE(COUNTROWS(fact_review), fact_review[dq_non_completed_order_review] = TRUE())
+		formatString: #,0
+		displayFolder: 06 Customer Feedback
+		lineageTag: b534431c-6c30-5f22-84b5-2763a177065b
+
+	/// Mean rating (1-5 scale; simulated floor 3-5 stars) across completed-order reviews.
+	measure 'Average Review Rating' = CALCULATE(AVERAGE(fact_review[rating]), fact_review[is_completed_order_review] = TRUE())
+		formatString: 0.0000
+		displayFolder: 06 Customer Feedback
+		lineageTag: e51a5001-3839-5fa3-ace8-b0f29050af5d
+
+	/// Transparency counter proving 0 1-2 star reviews exist in the simulated dataset.
+	measure 'Low-Star Reviews (1-2 Star)' = CALCULATE(COUNTROWS(fact_review), fact_review[rating] IN {1, 2}) + 0
+		formatString: #,0
+		displayFolder: 06 Customer Feedback
+		lineageTag: 1e8b0361-17ad-5513-bc48-37aaf706703f
+
+	/// Completed-order 5-star review count.
+	measure 'Five-Star Reviews' = CALCULATE(COUNTROWS(fact_review), fact_review[is_completed_order_review] = TRUE(), fact_review[rating] = 5) + 0
+		formatString: #,0
+		displayFolder: 06 Customer Feedback
+		lineageTag: 9f1a4e01-73a2-5b20-9012-40c300000001
+
+	/// Completed-order 4-star review count.
+	measure 'Four-Star Reviews' = CALCULATE(COUNTROWS(fact_review), fact_review[is_completed_order_review] = TRUE(), fact_review[rating] = 4) + 0
+		formatString: #,0
+		displayFolder: 06 Customer Feedback
+		lineageTag: 9f1a4e01-73a2-5b20-9012-40c300000002
+
+	/// Completed-order 3-star review count.
+	measure 'Three-Star Reviews' = CALCULATE(COUNTROWS(fact_review), fact_review[is_completed_order_review] = TRUE(), fact_review[rating] = 3) + 0
+		formatString: #,0
+		displayFolder: 06 Customer Feedback
+		lineageTag: 9f1a4e01-73a2-5b20-9012-40c300000003
+
+	/// Count of active products sold in current completed-order filter context.
+	measure 'Number of Products' = CALCULATE(DISTINCTCOUNT(fact_order_item[product_sk]), fact_order_item[is_completed_order] = TRUE())
+		formatString: #,0
+		displayFolder: 03 Product & Menu
+		lineageTag: 9f1a4e01-73a2-5b20-9012-40c300000004
+
+	/// Count of active menu categories with completed unit sales in current filter context.
+	measure 'Number of Categories' = COUNTROWS(FILTER(VALUES(dim_category[category_sk]), [Units Sold] > 0))
+		formatString: #,0
+		displayFolder: 03 Product & Menu
+		lineageTag: 9f1a4e01-73a2-5b20-9012-40c300000005
+
+	/// Realized average selling price per unit = Product Line Subtotal / Units Sold (BDT).
+	measure 'Average Selling Price' = DIVIDE([Product Line Subtotal], [Units Sold])
+		formatString: "৳"#,0.00;-"৳"#,0.00;"৳"0.00
+		displayFolder: 03 Product & Menu
+		lineageTag: 9f1a4e01-73a2-5b20-9012-40c300000006
+
+	/// Share of completed units sold across all products.
+	measure 'Category Unit Share %' = DIVIDE([Units Sold], CALCULATE([Units Sold], ALL(dim_product)))
+		formatString: 0.00%
+		displayFolder: 03 Product & Menu
+		lineageTag: 9f1a4e01-73a2-5b20-9012-40c300000007
+
+	/// Dense rank of each product by completed Product Line Subtotal within active selection.
+	measure 'Product Revenue Rank' = IF(HASONEVALUE(dim_product[product_name]), RANKX(ALLSELECTED(dim_product[product_name]), [Product Line Subtotal], , DESC, DENSE), BLANK())
+		formatString: #,0
+		displayFolder: 03 Product & Menu
+		lineageTag: 9f1a4e01-73a2-5b20-9012-40c300000008
+
+	/// Branch share of total completed Net Merchandise Revenue across all branches.
+	measure 'Branch Revenue Share %' = DIVIDE([Net Merchandise Revenue], CALCULATE([Net Merchandise Revenue], ALL(dim_branch)))
+		formatString: 0.00%
+		displayFolder: 01 Executive KPIs
+		lineageTag: 9f1a4e01-73a2-5b20-9012-40c300000009
+
+	/// Signed financial waterfall step bridging Gross Item Value to Gross Customer Billed without double-counting.
+	measure 'Waterfall Component (BDT)' =
+			SWITCH(
+			    SELECTEDVALUE(_WaterfallStep[step_order]),
+			    1, [Gross Item Value],
+			    2, -[Item Discounts],
+			    3, -[Coupon Discounts],
+			    4, [Delivery Fees],
+			    5, [VAT],
+			    [Gross Customer Billed]
+			)
+		formatString: "৳"#,0.00;-"৳"#,0.00;"৳"0.00
+		displayFolder: 02 Financial Pipeline
+		lineageTag: 9f1a4e01-73a2-5b20-9012-40c300000010
+
+	column _Placeholder
+		dataType: int64
+		isHidden
+		lineageTag: 7121d00c-5b52-5284-b558-c4cdc7fefade
+		summarizeBy: none
+		sourceColumn: _Placeholder
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [_Placeholder = Int64.Type], {{1}})
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+

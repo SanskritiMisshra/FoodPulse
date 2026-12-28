@@ -1,0 +1,17 @@
+metric,expected,postgres_observed,difference,status
+completed_orders,999950,999950,0,PASS
+gross_item_value_bdt,1141327650.00,1141327650.00,0.00,PASS
+item_discounts_bdt,52373730.00,52373730.00,0.00,PASS
+order_subtotal_bdt,1088953920.00,1088953920.00,0.00,PASS
+coupon_discounts_bdt,26466066.00,26466066.00,0.00,PASS
+net_merchandise_revenue_bdt,1062487854.00,1062487854.00,0.00,PASS
+delivery_fees_bdt,31948000.00,31948000.00,0.00,PASS
+net_operating_revenue_bdt,1094435854.00,1094435854.00,0.00,PASS
+vat_tax_bdt,53124392.47,53124392.47,0.00,PASS
+gross_customer_billed_bdt,1147560246.47,1147560246.47,0.00,PASS
+completed_items_subtotal_bdt,1088953920.00,1088953920.00,0.00,PASS
+paid_payments_bdt,1147560246.47,1147560246.47,0.00,PASS
+pending_payments_bdt,45124.13,45124.13,0.00,PASS
+refunded_payments_bdt,12653.00,12653.00,0.00,PASS
+processed_refunds_bdt,12653.00,12653.00,0.00,PASS
+all_orders_gross_billed_bdt,1147618023.60,1147618023.60,0.00,PASS

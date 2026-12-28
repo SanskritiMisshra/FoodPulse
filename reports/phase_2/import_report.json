@@ -1,0 +1,23 @@
+{
+  "batch_id": 2,
+  "completed_at": "2026-12-28T03:07:34",
+  "tables_loaded": 1,
+  "total_rows_loaded": 10,
+  "total_duration_sec": 0.188,
+  "overall_rows_per_sec": 53.32,
+  "all_row_counts_matched": true,
+  "tables": [
+    {
+      "batch_id": 2,
+      "table_name": "settings",
+      "source_file": "settings.csv",
+      "source_bytes": 980,
+      "expected_rows": 10,
+      "loaded_rows": 10,
+      "duration_sec": 0.039,
+      "rows_per_sec": 254.37,
+      "status": "SUCCESS",
+      "error_message": null
+    }
+  ]
+}

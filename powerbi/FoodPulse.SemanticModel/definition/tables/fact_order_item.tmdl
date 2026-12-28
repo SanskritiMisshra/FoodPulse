@@ -1,0 +1,138 @@
+table fact_order_item
+	lineageTag: dd2525f7-e5bb-53c3-aae7-db63112a7e5b
+
+	column order_item_id
+		dataType: int64
+		isHidden
+		isKey
+		lineageTag: 3f0e77c3-a968-51aa-a8e7-cbbdd1b3a1d8
+		summarizeBy: none
+		sourceColumn: order_item_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_id
+		dataType: int64
+		isHidden
+		lineageTag: c7f5433c-9f5a-5761-bdaa-05590c4c93f5
+		summarizeBy: none
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column placed_date_key
+		dataType: int64
+		isHidden
+		lineageTag: e05b5a06-6a1f-566c-8c19-661ba2f76406
+		summarizeBy: none
+		sourceColumn: placed_date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column branch_sk
+		dataType: int64
+		isHidden
+		lineageTag: e252198a-4d2d-5045-bb63-4144b50846d9
+		summarizeBy: none
+		sourceColumn: branch_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_sk
+		dataType: int64
+		isHidden
+		lineageTag: 5331491a-dcaf-5f5a-a065-57e86fe3739a
+		summarizeBy: none
+		sourceColumn: customer_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_sk
+		dataType: int64
+		isHidden
+		lineageTag: 30b65344-886d-56ee-8290-c56a94d184df
+		summarizeBy: none
+		sourceColumn: product_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_type
+		dataType: string
+		isHidden
+		lineageTag: f9853a47-8fef-50e6-893a-8c6febf46b59
+		summarizeBy: none
+		sourceColumn: order_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_completed_order
+		dataType: boolean
+		isHidden
+		lineageTag: de71f7c0-2db4-585a-bbd8-276d9d13450f
+		summarizeBy: none
+		sourceColumn: is_completed_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column quantity
+		dataType: int64
+		isHidden
+		lineageTag: 205df765-7913-5a47-a35d-d918c6d3a306
+		summarizeBy: none
+		sourceColumn: quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column unit_price_bdt
+		dataType: decimal
+		isHidden
+		formatString: "৳"#,0.00;-"৳"#,0.00;"৳"0.00
+		lineageTag: f9309663-5f6e-576f-a372-a34bb93865fa
+		summarizeBy: none
+		sourceColumn: unit_price_bdt
+
+		annotation SummarizationSetBy = Automatic
+
+	column gross_item_value_bdt
+		dataType: decimal
+		isHidden
+		formatString: "৳"#,0.00;-"৳"#,0.00;"৳"0.00
+		lineageTag: c7bfc038-aa29-5546-8207-4294fe200609
+		summarizeBy: none
+		sourceColumn: gross_item_value_bdt
+
+		annotation SummarizationSetBy = Automatic
+
+	column item_discount_bdt
+		dataType: decimal
+		isHidden
+		formatString: "৳"#,0.00;-"৳"#,0.00;"৳"0.00
+		lineageTag: d8ea5f6f-d06d-590a-8da1-8f34c9a2f972
+		summarizeBy: none
+		sourceColumn: item_discount_bdt
+
+		annotation SummarizationSetBy = Automatic
+
+	column line_subtotal_bdt
+		dataType: decimal
+		isHidden
+		formatString: "৳"#,0.00;-"৳"#,0.00;"৳"0.00
+		lineageTag: 976830ae-70b1-5040-8a09-8f76f95020f3
+		summarizeBy: none
+		sourceColumn: line_subtotal_bdt
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_order_item = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "foodpulse"),
+				    Nav = Source{[Schema="analytics", Item="fact_order_item"]}[Data],
+				    SelectedCols = Table.SelectColumns(Nav, {"order_item_id","order_id","placed_date_key","branch_sk","customer_sk","product_sk","order_type","is_completed_order","quantity","unit_price_bdt","gross_item_value_bdt","item_discount_bdt","line_subtotal_bdt"}),
+				    Typed = Table.TransformColumnTypes(SelectedCols, {{"unit_price_bdt", Currency.Type},{"gross_item_value_bdt", Currency.Type},{"item_discount_bdt", Currency.Type},{"line_subtotal_bdt", Currency.Type}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

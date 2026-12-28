@@ -1,0 +1,264 @@
+{
+  "audit_started_at": "2026-12-27T22:51:49",
+  "audit_finished_at": "2026-12-27T22:52:59",
+  "duration_seconds": 70.03,
+  "python_version": "3.14.0",
+  "platform": "Windows-11-10.0.26100-SP0",
+  "package_versions": {
+    "pandas": "3.1.2",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "seaborn": "0.13.2",
+    "openpyxl": "3.1.5",
+    "python-dateutil": "4.0.0",
+    "tabulate": "0.10.0",
+    "tqdm": "4.70.2",
+    "chardet": "7.8.0",
+    "pytest": "9.2.0"
+  },
+  "parameters": {
+    "raw_dataset_dir": "D:\\FoodPulse\\data\\raw\\extracted\\dataset",
+    "reports_dir": "D:\\FoodPulse\\reports\\phase_0",
+    "chunk_size": 200000,
+    "steps_requested": [
+      "quality"
+    ]
+  },
+  "input_files": [
+    {
+      "filename": "activity_logs.csv",
+      "size_bytes": 2202019,
+      "row_count": 15010
+    },
+    {
+      "filename": "auth_tokens.csv",
+      "size_bytes": 6215,
+      "row_count": 50
+    },
+    {
+      "filename": "banners.csv",
+      "size_bytes": 708,
+      "row_count": 5
+    },
+    {
+      "filename": "branches.csv",
+      "size_bytes": 491,
+      "row_count": 3
+    },
+    {
+      "filename": "cart_items.csv",
+      "size_bytes": 1811,
+      "row_count": 45
+    },
+    {
+      "filename": "carts.csv",
+      "size_bytes": 1195,
+      "row_count": 25
+    },
+    {
+      "filename": "categories.csv",
+      "size_bytes": 658,
+      "row_count": 5
+    },
+    {
+      "filename": "coupon_redemptions.csv",
+      "size_bytes": 18432800,
+      "row_count": 386527
+    },
+    {
+      "filename": "coupons.csv",
+      "size_bytes": 1021,
+      "row_count": 6
+    },
+    {
+      "filename": "create_juice_corner_schema_postgreSQL.sql",
+      "size_bytes": 25568,
+      "row_count": 708
+    },
+    {
+      "filename": "customer_addresses.csv",
+      "size_bytes": 1205448,
+      "row_count": 6627
+    },
+    {
+      "filename": "customers.csv",
+      "size_bytes": 951840,
+      "row_count": 5000
+    },
+    {
+      "filename": "deliveries.csv",
+      "size_bytes": 90506244,
+      "row_count": 550245
+    },
+    {
+      "filename": "delivery_personnel.csv",
+      "size_bytes": 531,
+      "row_count": 6
+    },
+    {
+      "filename": "delivery_tracking.csv",
+      "size_bytes": 90996788,
+      "row_count": 1650735
+    },
+    {
+      "filename": "delivery_zones.csv",
+      "size_bytes": 311,
+      "row_count": 5
+    },
+    {
+      "filename": "dining_tables.csv",
+      "size_bytes": 1209,
+      "row_count": 30
+    },
+    {
+      "filename": "favorites.csv",
+      "size_bytes": 332128,
+      "row_count": 10000
+    },
+    {
+      "filename": "holidays.csv",
+      "size_bytes": 434,
+      "row_count": 9
+    },
+    {
+      "filename": "ingredients.csv",
+      "size_bytes": 1381,
+      "row_count": 20
+    },
+    {
+      "filename": "juice_corner_schema.dbml",
+      "size_bytes": 18893,
+      "row_count": 841
+    },
+    {
+      "filename": "loyalty_transactions.csv",
+      "size_bytes": 317860,
+      "row_count": 5000
+    },
+    {
+      "filename": "notifications.csv",
+      "size_bytes": 8460751,
+      "row_count": 50030
+    },
+    {
+      "filename": "operating_hours.csv",
+      "size_bytes": 754,
+      "row_count": 21
+    },
+    {
+      "filename": "order_items.csv",
+      "size_bytes": 117302338,
+      "row_count": 2498660
+    },
+    {
+      "filename": "order_status_history.csv",
+      "size_bytes": 527916586,
+      "row_count": 6550136
+    },
+    {
+      "filename": "orders.csv",
+      "size_bytes": 268143454,
+      "row_count": 1000000
+    },
+    {
+      "filename": "otp_verifications.csv",
+      "size_bytes": 2608,
+      "row_count": 30
+    },
+    {
+      "filename": "password_resets.csv",
+      "size_bytes": 978,
+      "row_count": 10
+    },
+    {
+      "filename": "payments.csv",
+      "size_bytes": 94075356,
+      "row_count": 1000000
+    },
+    {
+      "filename": "product_images.csv",
+      "size_bytes": 2516,
+      "row_count": 30
+    },
+    {
+      "filename": "product_ingredients.csv",
+      "size_bytes": 1083,
+      "row_count": 54
+    },
+    {
+      "filename": "product_promotions.csv",
+      "size_bytes": 128,
+      "row_count": 13
+    },
+    {
+      "filename": "products.csv",
+      "size_bytes": 3008,
+      "row_count": 20
+    },
+    {
+      "filename": "promotions.csv",
+      "size_bytes": 696,
+      "row_count": 5
+    },
+    {
+      "filename": "purchase_order_items.csv",
+      "size_bytes": 1492,
+      "row_count": 47
+    },
+    {
+      "filename": "purchase_orders.csv",
+      "size_bytes": 1836,
+      "row_count": 15
+    },
+    {
+      "filename": "referrals.csv",
+      "size_bytes": 100284,
+      "row_count": 1486
+    },
+    {
+      "filename": "refunds.csv",
+      "size_bytes": 1249,
+      "row_count": 10
+    },
+    {
+      "filename": "reviews.csv",
+      "size_bytes": 57701162,
+      "row_count": 748743
+    },
+    {
+      "filename": "settings.csv",
+      "size_bytes": 980,
+      "row_count": 10
+    },
+    {
+      "filename": "stock_movements.csv",
+      "size_bytes": 3274,
+      "row_count": 46
+    },
+    {
+      "filename": "suppliers.csv",
+      "size_bytes": 722,
+      "row_count": 5
+    },
+    {
+      "filename": "support_tickets.csv",
+      "size_bytes": 311733,
+      "row_count": 3000
+    },
+    {
+      "filename": "ticket_messages.csv",
+      "size_bytes": 529841,
+      "row_count": 5218
+    },
+    {
+      "filename": "users.csv",
+      "size_bytes": 3890,
+      "row_count": 20
+    }
+  ],
+  "step_status": {
+    "quality": "SUCCESS"
+  },
+  "errors": []
+}

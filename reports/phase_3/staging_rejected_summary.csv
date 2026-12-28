@@ -1,0 +1,4 @@
+target_table,rejection_type,rule_code,severity,row_count
+stg_coupons,SOFT_QUARANTINE,STALE_COUPON_USED_COUNT,HIGH,6
+stg_orders,SOFT_QUARANTINE,DINE_IN_OUT_FOR_DELIVERY,HIGH,6
+stg_reviews,SOFT_QUARANTINE,REVIEW_ON_NON_COMPLETED_ORDER,MEDIUM,33

@@ -1,0 +1,14 @@
+object_type,source,target,expected_rows,actual_rows,reconciled
+FACT,staging.stg_orders,analytics.fact_order,1000000,1000000,True
+FACT,staging.stg_order_items,analytics.fact_order_item,2498660,2498660,True
+FACT,staging.stg_payments,analytics.fact_payment,1000000,1000000,True
+FACT,staging.stg_reviews,analytics.fact_review,748743,748743,True
+DIMENSION,SELECT 427,analytics.dim_date,427,427,True
+DIMENSION,SELECT 1,analytics.dim_restaurant,1,1,True
+DIMENSION,SELECT COUNT(*) + 1 FROM staging.stg_branches,analytics.dim_branch,4,4,True
+DIMENSION,SELECT COUNT(*) + 1 FROM staging.stg_customers,analytics.dim_customer,5001,5001,True
+DIMENSION,SELECT COUNT(*) FROM staging.stg_categories,analytics.dim_category,5,5,True
+DIMENSION,SELECT COUNT(*) FROM staging.stg_products,analytics.dim_product,20,20,True
+DIMENSION,SELECT COUNT(DISTINCT method) FROM staging.stg_payments,analytics.dim_payment_method,6,6,True
+DIMENSION,SELECT COUNT(*) + 1 FROM staging.stg_coupons,analytics.dim_coupon,7,7,True
+DIMENSION,SELECT COUNT(*) + 1 FROM staging.stg_delivery_zones,analytics.dim_delivery_zone,6,6,True

@@ -1,0 +1,153 @@
+table fact_payment
+	lineageTag: 386ca9ed-0d80-52b5-823e-45a81987dabd
+
+	column payment_id
+		dataType: int64
+		isHidden
+		isKey
+		lineageTag: ab21fc50-1e81-50fc-981a-ac725b332708
+		summarizeBy: none
+		sourceColumn: payment_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_id
+		dataType: int64
+		isHidden
+		lineageTag: 03c6bd5f-fa74-5a4b-b510-6e2e070bf4cb
+		summarizeBy: none
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column created_date_key
+		dataType: int64
+		isHidden
+		lineageTag: a9cce7d6-2616-56eb-a57c-dda701e00b74
+		summarizeBy: none
+		sourceColumn: created_date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column paid_date_key
+		dataType: int64
+		isHidden
+		lineageTag: 260dc277-53d8-5c58-935f-fd97c0c3248d
+		summarizeBy: none
+		sourceColumn: paid_date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column branch_sk
+		dataType: int64
+		isHidden
+		lineageTag: 39921b27-1159-5251-a2ff-4173226b4052
+		summarizeBy: none
+		sourceColumn: branch_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_sk
+		dataType: int64
+		isHidden
+		lineageTag: 7af04694-cd24-577d-9721-70a4c162b397
+		summarizeBy: none
+		sourceColumn: customer_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column payment_method_sk
+		dataType: int64
+		isHidden
+		lineageTag: b5933f37-32f4-5347-be35-423f5e9bed4f
+		summarizeBy: none
+		sourceColumn: payment_method_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column payment_status
+		dataType: string
+		lineageTag: 6b5c9d14-ea0e-5c73-9454-d6c2cb17068f
+		summarizeBy: none
+		sourceColumn: payment_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column payment_amount_bdt
+		dataType: decimal
+		isHidden
+		formatString: "৳"#,0.00;-"৳"#,0.00;"৳"0.00
+		lineageTag: 32a1a8ab-390b-58d9-b54d-cef402481d79
+		summarizeBy: none
+		sourceColumn: payment_amount_bdt
+
+		annotation SummarizationSetBy = Automatic
+
+	column processed_refund_amount_bdt
+		dataType: decimal
+		isHidden
+		formatString: "৳"#,0.00;-"৳"#,0.00;"৳"0.00
+		lineageTag: 1642029c-a19b-5adc-9e42-76e4a0ca1365
+		summarizeBy: none
+		sourceColumn: processed_refund_amount_bdt
+
+		annotation SummarizationSetBy = Automatic
+
+	column refund_count
+		dataType: int64
+		isHidden
+		lineageTag: 1dd4730f-3c8a-50cc-a8bd-fc99d12c497a
+		summarizeBy: none
+		sourceColumn: refund_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_paid
+		dataType: boolean
+		isHidden
+		lineageTag: 4cf17ed4-9d1e-5c4a-836a-1059001ee445
+		summarizeBy: none
+		sourceColumn: is_paid
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_pending
+		dataType: boolean
+		isHidden
+		lineageTag: b364bbb1-4c0c-5651-8a6d-87deefa9403f
+		summarizeBy: none
+		sourceColumn: is_pending
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_failed
+		dataType: boolean
+		isHidden
+		lineageTag: 4ec79281-cf01-5877-9835-3a1b40b52abd
+		summarizeBy: none
+		sourceColumn: is_failed
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_refunded
+		dataType: boolean
+		isHidden
+		lineageTag: 88be701d-07e3-5e62-864d-920cee09baeb
+		summarizeBy: none
+		sourceColumn: is_refunded
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_payment = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "foodpulse"),
+				    Nav = Source{[Schema="analytics", Item="fact_payment"]}[Data],
+				    SelectedCols = Table.SelectColumns(Nav, {"payment_id","order_id","created_date_key","paid_date_key","branch_sk","customer_sk","payment_method_sk","payment_status","payment_amount_bdt","processed_refund_amount_bdt","refund_count","is_paid","is_pending","is_failed","is_refunded"}),
+				    Typed = Table.TransformColumnTypes(SelectedCols, {{"payment_amount_bdt", Currency.Type},{"processed_refund_amount_bdt", Currency.Type}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

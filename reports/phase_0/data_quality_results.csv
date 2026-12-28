@@ -1,0 +1,24 @@
+table_name,column_name,dimension,severity,issue_type,affected_count,affected_pct,evidence_classification,description
+banners,branch_id,Completeness,Informational,high_null_rate_nullable_col,4,80.0,Verified finding,Nullable column is 80.0% null (4/5 rows).
+banners,end_date,Timeliness,Medium,future_timestamps,2,40.0,Verified finding,2 timestamps later than audit date (max=2026-12-31 00:00:00).
+coupons,end_date,Timeliness,Medium,future_timestamps,2,33.3333,Verified finding,2 timestamps later than audit date (max=2026-12-31 00:00:00).
+coupons,max_discount,Completeness,Informational,high_null_rate_nullable_col,3,50.0,Verified finding,Nullable column is 50.0% null (3/6 rows).
+customers,referred_by,Completeness,Informational,high_null_rate_nullable_col,3514,70.28,Verified finding,"Nullable column is 70.28% null (3,514/5,000 rows)."
+deliveries,failure_reason,Completeness,Informational,high_null_rate_nullable_col,550245,100.0,Verified finding,"Nullable column is 100.0% null (550,245/550,245 rows)."
+loyalty_transactions,order_id,Completeness,Informational,high_null_rate_nullable_col,5000,100.0,Verified finding,"Nullable column is 100.0% null (5,000/5,000 rows)."
+orders,cancellation_reason,Completeness,Informational,high_null_rate_nullable_col,999990,99.999,Verified finding,"Nullable column is 99.999% null (999,990/1,000,000 rows)."
+orders,coupon_id,Completeness,Informational,high_null_rate_nullable_col,613473,61.3473,Verified finding,"Nullable column is 61.3473% null (613,473/1,000,000 rows)."
+orders,table_id,Completeness,Informational,high_null_rate_nullable_col,550264,55.0264,Verified finding,"Nullable column is 55.0264% null (550,264/1,000,000 rows)."
+products,discounted_price,Completeness,Informational,high_null_rate_nullable_col,11,55.0,Verified finding,Nullable column is 55.0% null (11/20 rows).
+promotions,end_date,Timeliness,Medium,future_timestamps,1,20.0,Verified finding,1 timestamps later than audit date (max=2026-12-31 00:00:00).
+support_tickets,order_id,Completeness,Informational,high_null_rate_nullable_col,3000,100.0,Verified finding,"Nullable column is 100.0% null (3,000/3,000 rows)."
+orders,subtotal,Consistency,Informational,subtotal_already_net_of_item_discount,736232,73.6232,Verified finding,"Verified across 1,000,000/1,000,000 rows: orders.subtotal = SUM(order_items.subtotal) is ALREADY net of orders.discount_amount (item discounts), and orders.total_amount = subtotal - coupon_discount + delivery_fee + tax. Subtracting discount_amount again would double-subtract 52,376,310 BDT."
+orders,status,Consistency,Medium,invalid_order_type_status_combination,6,0.0006,Verified finding,6 dine_in orders carry status='out_for_delivery' despite having no delivery record.
+deliveries,assigned_at/picked_up_at/delivered_at,Accuracy Proxies,High,zero_variance_synthetic_delivery_durations,550233,100.0,Verified finding,"All 550,233 completed deliveries have identical hardcoded durations (placed->delivered=45.0 min, assign->pickup=10.0 min, pickup->delivered=20.0 min; 0.0 variance). Contradicts order_status_history stage durations and invalidates delivery-time ML or rider speed ranking."
+coupons,used_count,Consistency,High,stale_counter_vs_redemptions,6,100.0,Verified finding,"SUM(coupons.used_count)=190 severely disagrees with actual coupon_redemptions count (386,527) and exceeds declared usage_limit bounds; never use coupons.used_count for reporting."
+reviews,order_id,Consistency,Low,reviews_on_non_completed_orders,33,0.0044,Verified finding,"33 reviews are linked to non-completed orders ({'out_for_delivery': 12, 'in_prep': 9, 'cancelled': 8, 'ready': 4})."
+support_tickets,order_id,Completeness,Medium,all_null_foreign_key,3000,100.0,Verified finding,"All 3,000 support_tickets rows have NULL order_id; tickets cannot be attributed to orders or branches."
+loyalty_transactions,order_id,Completeness,Medium,all_null_foreign_key,5000,100.0,Verified finding,"All 5,000 loyalty_transactions rows have NULL order_id; loyalty point ledger cannot be reconciled to individual orders."
+payments,status,Accuracy Proxies,Informational,synthetic_near_zero_exception_rates,10,0.001,Verified finding,"Simulated operational exception rates are near zero: 10 cancelled orders (0.001%), 10 refunds (0.001%), 0 failed payments, 0 failed deliveries, 0 1-star/2-star reviews, and 6 riders handling 550,245 deliveries. Exception-rate KPIs are structurally valid but lack realistic variance."
+stock_movements,*,Completeness,High,sparse_inventory_history,46,,Verified finding,"Only 46 stock_movements rows and 15 purchase_orders rows exist vs 1,000,000 orders; inventory consumption cannot reconcile against sales."
+*,*_at,Timeliness,Informational,timezone_naive_timestamps,0,0.0,Assumption requiring validation,All timestamp values across CSVs are timezone-naive (no UTC offset or 'Z' suffix). Do not assume UTC without verification.

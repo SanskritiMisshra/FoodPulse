@@ -1,0 +1,118 @@
+table fact_review
+	lineageTag: dcc312a9-436d-59c1-8309-853bb5a1a9a2
+
+	column review_id
+		dataType: int64
+		isHidden
+		isKey
+		lineageTag: 16761217-a11b-5931-a234-ff42400202d9
+		summarizeBy: none
+		sourceColumn: review_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_id
+		dataType: int64
+		isHidden
+		lineageTag: 632bcf3a-4dd7-5b8c-91af-ddec526a8a21
+		summarizeBy: none
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column review_date_key
+		dataType: int64
+		isHidden
+		lineageTag: 2b02be4d-608e-5f45-8485-da9da115a0df
+		summarizeBy: none
+		sourceColumn: review_date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column branch_sk
+		dataType: int64
+		isHidden
+		lineageTag: 880ec285-4a47-5dba-b548-5b4f625a174a
+		summarizeBy: none
+		sourceColumn: branch_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_sk
+		dataType: int64
+		isHidden
+		lineageTag: b17dde86-75a4-52f4-8904-e6b5666d5a7d
+		summarizeBy: none
+		sourceColumn: customer_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_sk
+		dataType: int64
+		isHidden
+		lineageTag: b2c16218-7028-571c-9410-f5d7efcb3fc8
+		summarizeBy: none
+		sourceColumn: product_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column parent_order_status
+		dataType: string
+		lineageTag: 6f2dbbfc-d8c3-55ac-ac96-f863b9cf2fa6
+		summarizeBy: none
+		sourceColumn: parent_order_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column rating
+		dataType: int64
+		lineageTag: 8a90a36c-4393-5716-a46d-f96f9316b697
+		summarizeBy: none
+		sourceColumn: rating
+
+		annotation SummarizationSetBy = Automatic
+
+	column has_comment
+		dataType: boolean
+		lineageTag: 2bffded1-8a06-5a2f-b8c8-0f18fab14a77
+		summarizeBy: none
+		sourceColumn: has_comment
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_approved
+		dataType: boolean
+		lineageTag: 2590cdbc-3e83-5cbd-a7dc-e717b44de78f
+		summarizeBy: none
+		sourceColumn: is_approved
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_completed_order_review
+		dataType: boolean
+		lineageTag: 2f3f0561-d02d-5880-81bc-d8de2547df3d
+		summarizeBy: none
+		sourceColumn: is_completed_order_review
+
+		annotation SummarizationSetBy = Automatic
+
+	column dq_non_completed_order_review
+		dataType: boolean
+		lineageTag: e935104c-a507-5ced-8e3b-18f8509f97ee
+		summarizeBy: none
+		sourceColumn: dq_non_completed_order_review
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_review = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "foodpulse"),
+				    Nav = Source{[Schema="analytics", Item="fact_review"]}[Data],
+				    SelectedCols = Table.SelectColumns(Nav, {"review_id","order_id","review_date_key","branch_sk","customer_sk","product_sk","parent_order_status","rating","has_comment","is_approved","is_completed_order_review","dq_non_completed_order_review"})
+				in
+				    SelectedCols
+
+	annotation PBI_ResultType = Table
+

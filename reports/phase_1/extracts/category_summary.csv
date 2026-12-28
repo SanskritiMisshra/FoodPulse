@@ -1,0 +1,6 @@
+category_id,category_name,product_count,order_lines,units_sold,gross_item_value_bdt,item_discounts_bdt,net_item_subtotal_bdt,item_discount_rate_pct,revenue_share_pct,units_share_pct
+2,Smoothies,4,500255,1000007,272483980.0,14987100.0,257496880.0,5.5,23.65,20.02
+5,Healthy Snacks,4,500031,999727,267356110.0,12468230.0,254887880.0,4.66,23.41,20.01
+3,Milkshakes,4,498350,996290,226673970.0,9955520.0,216718450.0,4.39,19.9,19.95
+4,Mocktails,4,500555,1000561,187628930.0,4995880.0,182633050.0,2.66,16.77,20.03
+1,Fresh Juices,4,499345,998545,187184660.0,9967000.0,177217660.0,5.32,16.27,19.99

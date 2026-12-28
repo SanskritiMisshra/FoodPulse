@@ -1,0 +1,165 @@
+table dim_date
+	lineageTag: 35fce1b3-8311-58b1-85ec-a29361f939d8
+	dataCategory: Time
+
+	column date_key
+		dataType: int64
+		isHidden
+		lineageTag: 5e8679d2-5655-5fa9-9910-efa2d75decdc
+		summarizeBy: none
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column full_date
+		dataType: dateTime
+		isKey
+		formatString: yyyy-mm-dd
+		lineageTag: ad584d48-4c79-5cc8-8ab8-5ed6800499a8
+		dataCategory: PaddedDateTableDates
+		summarizeBy: none
+		sourceColumn: full_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column calendar_year
+		dataType: int64
+		lineageTag: ccfc65d9-60ae-5235-b397-ad6501ae65da
+		summarizeBy: none
+		sourceColumn: calendar_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column calendar_quarter
+		dataType: int64
+		lineageTag: 82748a2f-44f8-578d-a147-baa227128355
+		summarizeBy: none
+		sourceColumn: calendar_quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_number
+		dataType: int64
+		isHidden
+		lineageTag: 764ac679-e4fe-591c-9167-1551f37ea57b
+		summarizeBy: none
+		sourceColumn: month_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_name
+		dataType: string
+		lineageTag: 8fd92214-7ae7-5e08-b774-9cd43acf2ae3
+		summarizeBy: none
+		sourceColumn: month_name
+		sortByColumn: month_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column year_month
+		dataType: string
+		lineageTag: 5513147c-4402-51ca-b4f4-c12b03843851
+		summarizeBy: none
+		sourceColumn: year_month
+
+		annotation SummarizationSetBy = Automatic
+
+	column week_of_year
+		dataType: int64
+		lineageTag: 8aa89b50-3b96-5ef0-8b7e-18537a4c02b1
+		summarizeBy: none
+		sourceColumn: week_of_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column day_of_month
+		dataType: int64
+		lineageTag: da825894-d281-5102-ae34-cbd4e9c8bfb7
+		summarizeBy: none
+		sourceColumn: day_of_month
+
+		annotation SummarizationSetBy = Automatic
+
+	column day_of_week_iso
+		dataType: int64
+		isHidden
+		lineageTag: 59b926b9-52ce-5a17-a5f1-8763fc3afc06
+		summarizeBy: none
+		sourceColumn: day_of_week_iso
+
+		annotation SummarizationSetBy = Automatic
+
+	column day_name
+		dataType: string
+		lineageTag: 9223957f-9d5f-5a62-9cbf-eb09793c377d
+		summarizeBy: none
+		sourceColumn: day_name
+		sortByColumn: day_of_week_iso
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_weekend
+		dataType: boolean
+		lineageTag: 276cd387-fdff-59fc-b125-c956bac56fda
+		summarizeBy: none
+		sourceColumn: is_weekend
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_holiday
+		dataType: boolean
+		lineageTag: 6f5b137a-7dd6-519d-b5ff-11d38f863db2
+		summarizeBy: none
+		sourceColumn: is_holiday
+
+		annotation SummarizationSetBy = Automatic
+
+	column holiday_name
+		dataType: string
+		lineageTag: 56d9d771-c5aa-5c9c-b925-4738ed5a1a58
+		summarizeBy: none
+		sourceColumn: holiday_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_complete_order_month
+		dataType: boolean
+		lineageTag: b116f1e1-9441-516b-ba94-d78d7eed9fb2
+		summarizeBy: none
+		sourceColumn: is_complete_order_month
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_unknown_sentinel
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 867c8072-5d8f-4d77-950c-66e9451057af
+		summarizeBy: none
+		sourceColumn: is_unknown_sentinel
+
+		annotation SummarizationSetBy = Automatic
+
+	column _loaded_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 4b1c7e81-4bda-4631-857a-3f7fa0e126a0
+		summarizeBy: none
+		sourceColumn: _loaded_at
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_date = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "foodpulse"),
+				    Nav = Source{[Schema="analytics", Item="dim_date"]}[Data],
+				    FilteredCalendar = Table.SelectRows(Nav, each [date_key] > 0),
+				    Typed = Table.TransformColumnTypes(FilteredCalendar, {{"full_date", type date}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

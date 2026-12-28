@@ -1,0 +1,39 @@
+product_id,is_completed_order_review,review_count,avg_rating,rating_5_count,rating_4_count,rating_3_count,rating_1_2_count,product_name,category_name
+1,False,2,4.5,1,1,0,0,Pure Mango Splash,Fresh Juices
+1,True,37343,4.334,18654,12507,6182,0,Pure Mango Splash,Fresh Juices
+2,False,1,4.0,0,1,0,0,Watermelon Cooler,Fresh Juices
+2,True,37565,4.3319,18775,12483,6307,0,Watermelon Cooler,Fresh Juices
+3,False,1,5.0,1,0,0,0,Orange Citrus Detox,Fresh Juices
+3,True,37106,4.3351,18632,12275,6199,0,Orange Citrus Detox,Fresh Juices
+4,False,3,3.6667,0,2,1,0,Green Apple Delight,Fresh Juices
+4,True,37344,4.3436,18937,12301,6106,0,Green Apple Delight,Fresh Juices
+5,True,37314,4.3369,18695,12495,6124,0,Avocado Banana Energy,Smoothies
+6,False,1,3.0,0,0,1,0,Berry Blast Smoothie,Smoothies
+6,True,37284,4.3303,18570,12458,6256,0,Berry Blast Smoothie,Smoothies
+7,False,2,5.0,2,0,0,0,Tropical Mango Smoothie,Smoothies
+7,True,37626,4.331,18777,12528,6321,0,Tropical Mango Smoothie,Smoothies
+8,False,2,4.0,0,2,0,0,Green Detox Smoothie,Smoothies
+8,True,37616,4.3314,18747,12588,6281,0,Green Detox Smoothie,Smoothies
+9,False,1,4.0,0,1,0,0,Classic Chocolate Shake,Milkshakes
+9,True,37445,4.3324,18737,12416,6292,0,Classic Chocolate Shake,Milkshakes
+10,False,2,4.0,1,0,1,0,Vanilla Bean Milkshake,Milkshakes
+10,True,37229,4.3383,18788,12246,6195,0,Vanilla Bean Milkshake,Milkshakes
+11,False,2,3.0,0,0,2,0,Strawberry Cream Shake,Milkshakes
+11,True,37403,4.3342,18724,12455,6224,0,Strawberry Cream Shake,Milkshakes
+12,False,3,3.6667,0,2,1,0,Oreo Crunch Shake,Milkshakes
+12,True,37599,4.3257,18641,12563,6395,0,Oreo Crunch Shake,Milkshakes
+13,True,37504,4.3268,18521,12720,6263,0,Virgin Mojito,Mocktails
+14,False,1,3.0,0,0,1,0,Blue Lagoon Mocktail,Mocktails
+14,True,37617,4.3408,18955,12527,6135,0,Blue Lagoon Mocktail,Mocktails
+15,False,2,4.5,1,1,0,0,Sunrise Citrus Fizz,Mocktails
+15,True,37283,4.3348,18669,12427,6187,0,Sunrise Citrus Fizz,Mocktails
+16,False,1,3.0,0,0,1,0,Pina Colada Mocktail,Mocktails
+16,True,37397,4.3347,18739,12436,6222,0,Pina Colada Mocktail,Mocktails
+17,False,3,3.6667,1,0,2,0,Grilled Chicken Sandwich,Healthy Snacks
+17,True,37540,4.3286,18666,12545,6329,0,Grilled Chicken Sandwich,Healthy Snacks
+18,False,1,3.0,0,0,1,0,Club Sandwich Deluxe,Healthy Snacks
+18,True,37728,4.3308,18712,12784,6232,0,Club Sandwich Deluxe,Healthy Snacks
+19,False,2,4.0,1,0,1,0,Exotic Fruit Bowl,Healthy Snacks
+19,True,37441,4.334,18676,12593,6172,0,Exotic Fruit Bowl,Healthy Snacks
+20,False,3,4.0,1,1,1,0,Caesar Salad with Chicken,Healthy Snacks
+20,True,37326,4.3329,18658,12435,6233,0,Caesar Salad with Chicken,Healthy Snacks

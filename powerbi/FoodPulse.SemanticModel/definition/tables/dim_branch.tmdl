@@ -1,0 +1,103 @@
+table dim_branch
+	lineageTag: de121708-f57e-5774-8b13-31dbf265aa12
+
+	column branch_sk
+		dataType: int64
+		isHidden
+		isKey
+		lineageTag: 71d4ba01-db49-5124-ac0a-0f691fb39d78
+		summarizeBy: none
+		sourceColumn: branch_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column branch_bk
+		dataType: int64
+		isHidden
+		lineageTag: 53576223-44fc-53a4-8b5c-234158d4c1d7
+		summarizeBy: none
+		sourceColumn: branch_bk
+
+		annotation SummarizationSetBy = Automatic
+
+	column restaurant_sk
+		dataType: int64
+		isHidden
+		lineageTag: 8806b4de-b000-5ade-8c05-d829b14325e9
+		summarizeBy: none
+		sourceColumn: restaurant_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column branch_name
+		dataType: string
+		lineageTag: e26b1c6c-5eaf-5cf0-8804-6fc4c868bd17
+		summarizeBy: none
+		sourceColumn: branch_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column latitude
+		dataType: double
+		lineageTag: 5a786dc7-b78d-5842-b93c-8325519a6f4b
+		dataCategory: Latitude
+		summarizeBy: none
+		sourceColumn: latitude
+
+		annotation SummarizationSetBy = Automatic
+
+	column longitude
+		dataType: double
+		lineageTag: 217fb15b-fd9f-51ae-9070-54a470ab0370
+		dataCategory: Longitude
+		summarizeBy: none
+		sourceColumn: longitude
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_active
+		dataType: boolean
+		lineageTag: a4a22c43-6f0b-5372-b30f-23ae9e6fc82c
+		summarizeBy: none
+		sourceColumn: is_active
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_unknown_sentinel
+		dataType: boolean
+		isHidden
+		lineageTag: 12d35aa7-66f0-5d6f-8313-a840fb8b6fa3
+		summarizeBy: none
+		sourceColumn: is_unknown_sentinel
+
+		annotation SummarizationSetBy = Automatic
+
+	column created_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 0e13f7a5-4f58-4d2b-bdbe-f6564cd775be
+		summarizeBy: none
+		sourceColumn: created_at
+
+		annotation SummarizationSetBy = Automatic
+
+	column _loaded_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 6963c1fd-0b2c-4cbe-b1c8-8f6911005698
+		summarizeBy: none
+		sourceColumn: _loaded_at
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_branch = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "foodpulse"),
+				    Nav = Source{[Schema="analytics", Item="dim_branch"]}[Data]
+				in
+				    Nav
+
+	annotation PBI_ResultType = Table
+

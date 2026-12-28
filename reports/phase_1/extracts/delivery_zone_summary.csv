@@ -1,0 +1,6 @@
+zone_id,zone_name,zone_delivery_fee,estimated_minutes,completed_delivery_orders,orders_billed_50_bdt,orders_billed_60_bdt,avg_billed_delivery_fee_bdt,sum_billed_delivery_fee_bdt,net_merch_revenue_bdt,implied_zone_table_fee_bdt,variance_billed_vs_zone_bdt,pct_matching_zone_fee
+1,Dhanmondi / Mohammadpur Area,50.0,30.0,106598,106598,0,50.0,5329900.0,112930725.0,5329900.0,0.0,100.0
+2,Gulshan / Banani Area,60.0,35.0,105429,0,105429,60.0,6325740.0,111548246.0,6325740.0,0.0,100.0
+3,Mirpur / Shyamoli Area,80.0,45.0,109480,0,109480,60.0,6568800.0,116570453.5,8758400.0,-2189600.0,0.0
+4,Uttara / Airport Area,100.0,50.0,116971,0,116971,60.0,7018260.0,124314228.5,11697100.0,-4678840.0,0.0
+5,Motijheel / Old Dhaka Area,70.0,40.0,111755,0,111755,60.0,6705300.0,118762143.5,7822850.0,-1117550.0,0.0

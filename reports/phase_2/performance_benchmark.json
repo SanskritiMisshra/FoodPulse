@@ -1,0 +1,721 @@
+{
+  "pre_index_benchmarks": {
+    "Q1_monthly_revenue_completed": {
+      "stage": "pre_index",
+      "planning_ms": 3.096,
+      "execution_ms": 1209.125,
+      "root_node_type": "Aggregate",
+      "shared_hit_blocks": 2472,
+      "shared_read_blocks": 30632
+    },
+    "Q2_branch_channel_summary": {
+      "stage": "pre_index",
+      "planning_ms": 5.446,
+      "execution_ms": 1346.322,
+      "root_node_type": "Aggregate",
+      "shared_hit_blocks": 2611,
+      "shared_read_blocks": 30536
+    },
+    "Q3_top_products_item_grain": {
+      "stage": "pre_index",
+      "planning_ms": 3.762,
+      "execution_ms": 1630.758,
+      "root_node_type": "Limit",
+      "shared_hit_blocks": 33774,
+      "shared_read_blocks": 30440
+    },
+    "Q4_single_customer_order_history": {
+      "stage": "pre_index",
+      "planning_ms": 2.153,
+      "execution_ms": 7227.568,
+      "root_node_type": "Limit",
+      "shared_hit_blocks": 17960,
+      "shared_read_blocks": 30344
+    },
+    "Q5_order_status_trail_lookup": {
+      "stage": "pre_index",
+      "planning_ms": 2.077,
+      "execution_ms": 1965.458,
+      "root_node_type": "Gather Merge",
+      "shared_hit_blocks": 2216,
+      "shared_read_blocks": 108256
+    }
+  },
+  "pre_index_storage": {
+    "database_size_bytes": 1988032179,
+    "database_size_mib": 1895.94,
+    "database_size_pretty": "1896 MB",
+    "total_raw_heap_mib": 1886.11,
+    "total_raw_index_mib": 0.0,
+    "tables": [
+      {
+        "table_name": "order_status_history",
+        "table_mib": 862.5,
+        "index_mib": 0.0,
+        "total_mib": 862.74,
+        "total_pretty": "863 MB"
+      },
+      {
+        "table_name": "orders",
+        "table_mib": 258.06,
+        "index_mib": 0.0,
+        "total_mib": 258.16,
+        "total_pretty": "258 MB"
+      },
+      {
+        "table_name": "order_items",
+        "table_mib": 242.81,
+        "index_mib": 0.0,
+        "total_mib": 242.91,
+        "total_pretty": "243 MB"
+      },
+      {
+        "table_name": "delivery_tracking",
+        "table_mib": 159.31,
+        "index_mib": 0.0,
+        "total_mib": 159.38,
+        "total_pretty": "159 MB"
+      },
+      {
+        "table_name": "payments",
+        "table_mib": 118.75,
+        "index_mib": 0.0,
+        "total_mib": 118.8,
+        "total_pretty": "119 MB"
+      },
+      {
+        "table_name": "deliveries",
+        "table_mib": 100.12,
+        "index_mib": 0.0,
+        "total_mib": 100.18,
+        "total_pretty": "100 MB"
+      },
+      {
+        "table_name": "reviews",
+        "table_mib": 87.44,
+        "index_mib": 0.0,
+        "total_mib": 87.49,
+        "total_pretty": "87 MB"
+      },
+      {
+        "table_name": "coupon_redemptions",
+        "table_mib": 37.31,
+        "index_mib": 0.0,
+        "total_mib": 37.35,
+        "total_pretty": "37 MB"
+      },
+      {
+        "table_name": "notifications",
+        "table_mib": 10.19,
+        "index_mib": 0.0,
+        "total_mib": 10.23,
+        "total_pretty": "10 MB"
+      },
+      {
+        "table_name": "activity_logs",
+        "table_mib": 3.25,
+        "index_mib": 0.0,
+        "total_mib": 3.28,
+        "total_pretty": "3360 kB"
+      },
+      {
+        "table_name": "customer_addresses",
+        "table_mib": 1.69,
+        "index_mib": 0.0,
+        "total_mib": 1.72,
+        "total_pretty": "1760 kB"
+      },
+      {
+        "table_name": "favorites",
+        "table_mib": 1.19,
+        "index_mib": 0.0,
+        "total_mib": 1.22,
+        "total_pretty": "1248 kB"
+      },
+      {
+        "table_name": "customers",
+        "table_mib": 1.12,
+        "index_mib": 0.0,
+        "total_mib": 1.16,
+        "total_pretty": "1184 kB"
+      },
+      {
+        "table_name": "ticket_messages",
+        "table_mib": 0.77,
+        "index_mib": 0.0,
+        "total_mib": 0.8,
+        "total_pretty": "824 kB"
+      },
+      {
+        "table_name": "loyalty_transactions",
+        "table_mib": 0.68,
+        "index_mib": 0.0,
+        "total_mib": 0.72,
+        "total_pretty": "736 kB"
+      },
+      {
+        "table_name": "support_tickets",
+        "table_mib": 0.45,
+        "index_mib": 0.0,
+        "total_mib": 0.49,
+        "total_pretty": "504 kB"
+      },
+      {
+        "table_name": "referrals",
+        "table_mib": 0.2,
+        "index_mib": 0.0,
+        "total_mib": 0.23,
+        "total_pretty": "240 kB"
+      },
+      {
+        "table_name": "holidays",
+        "table_mib": 0.01,
+        "index_mib": 0.0,
+        "total_mib": 0.02,
+        "total_pretty": "16 kB"
+      },
+      {
+        "table_name": "operating_hours",
+        "table_mib": 0.01,
+        "index_mib": 0.0,
+        "total_mib": 0.02,
+        "total_pretty": "16 kB"
+      },
+      {
+        "table_name": "settings",
+        "table_mib": 0.01,
+        "index_mib": 0.0,
+        "total_mib": 0.02,
+        "total_pretty": "16 kB"
+      },
+      {
+        "table_name": "coupons",
+        "table_mib": 0.01,
+        "index_mib": 0.0,
+        "total_mib": 0.02,
+        "total_pretty": "16 kB"
+      },
+      {
+        "table_name": "promotions",
+        "table_mib": 0.01,
+        "index_mib": 0.0,
+        "total_mib": 0.02,
+        "total_pretty": "16 kB"
+      },
+      {
+        "table_name": "delivery_zones",
+        "table_mib": 0.01,
+        "index_mib": 0.0,
+        "total_mib": 0.02,
+        "total_pretty": "16 kB"
+      },
+      {
+        "table_name": "suppliers",
+        "table_mib": 0.01,
+        "index_mib": 0.0,
+        "total_mib": 0.02,
+        "total_pretty": "16 kB"
+      },
+      {
+        "table_name": "ingredients",
+        "table_mib": 0.01,
+        "index_mib": 0.0,
+        "total_mib": 0.02,
+        "total_pretty": "16 kB"
+      },
+      {
+        "table_name": "categories",
+        "table_mib": 0.01,
+        "index_mib": 0.0,
+        "total_mib": 0.02,
+        "total_pretty": "16 kB"
+      },
+      {
+        "table_name": "purchase_order_items",
+        "table_mib": 0.01,
+        "index_mib": 0.0,
+        "total_mib": 0.02,
+        "total_pretty": "16 kB"
+      },
+      {
+        "table_name": "branches",
+        "table_mib": 0.01,
+        "index_mib": 0.0,
+        "total_mib": 0.02,
+        "total_pretty": "16 kB"
+      },
+      {
+        "table_name": "purchase_orders",
+        "table_mib": 0.01,
+        "index_mib": 0.0,
+        "total_mib": 0.02,
+        "total_pretty": "16 kB"
+      },
+      {
+        "table_name": "product_ingredients",
+        "table_mib": 0.01,
+        "index_mib": 0.0,
+        "total_mib": 0.02,
+        "total_pretty": "16 kB"
+      },
+      {
+        "table_name": "product_images",
+        "table_mib": 0.01,
+        "index_mib": 0.0,
+        "total_mib": 0.02,
+        "total_pretty": "16 kB"
+      },
+      {
+        "table_name": "products",
+        "table_mib": 0.01,
+        "index_mib": 0.0,
+        "total_mib": 0.02,
+        "total_pretty": "16 kB"
+      },
+      {
+        "table_name": "refunds",
+        "table_mib": 0.01,
+        "index_mib": 0.0,
+        "total_mib": 0.02,
+        "total_pretty": "16 kB"
+      },
+      {
+        "table_name": "stock_movements",
+        "table_mib": 0.01,
+        "index_mib": 0.0,
+        "total_mib": 0.02,
+        "total_pretty": "16 kB"
+      },
+      {
+        "table_name": "banners",
+        "table_mib": 0.01,
+        "index_mib": 0.0,
+        "total_mib": 0.02,
+        "total_pretty": "16 kB"
+      },
+      {
+        "table_name": "cart_items",
+        "table_mib": 0.01,
+        "index_mib": 0.0,
+        "total_mib": 0.02,
+        "total_pretty": "16 kB"
+      },
+      {
+        "table_name": "carts",
+        "table_mib": 0.01,
+        "index_mib": 0.0,
+        "total_mib": 0.02,
+        "total_pretty": "16 kB"
+      },
+      {
+        "table_name": "auth_tokens",
+        "table_mib": 0.01,
+        "index_mib": 0.0,
+        "total_mib": 0.02,
+        "total_pretty": "16 kB"
+      },
+      {
+        "table_name": "password_resets",
+        "table_mib": 0.01,
+        "index_mib": 0.0,
+        "total_mib": 0.02,
+        "total_pretty": "16 kB"
+      },
+      {
+        "table_name": "otp_verifications",
+        "table_mib": 0.01,
+        "index_mib": 0.0,
+        "total_mib": 0.02,
+        "total_pretty": "16 kB"
+      },
+      {
+        "table_name": "delivery_personnel",
+        "table_mib": 0.01,
+        "index_mib": 0.0,
+        "total_mib": 0.02,
+        "total_pretty": "16 kB"
+      },
+      {
+        "table_name": "dining_tables",
+        "table_mib": 0.01,
+        "index_mib": 0.0,
+        "total_mib": 0.02,
+        "total_pretty": "16 kB"
+      },
+      {
+        "table_name": "users",
+        "table_mib": 0.01,
+        "index_mib": 0.0,
+        "total_mib": 0.02,
+        "total_pretty": "16 kB"
+      },
+      {
+        "table_name": "product_promotions",
+        "table_mib": 0.01,
+        "index_mib": 0.0,
+        "total_mib": 0.02,
+        "total_pretty": "16 kB"
+      }
+    ]
+  },
+  "constraints_and_indexes_duration_sec": 66.37,
+  "post_index_benchmarks": {
+    "Q1_monthly_revenue_completed": {
+      "stage": "post_index",
+      "planning_ms": 16.097,
+      "execution_ms": 2014.143,
+      "root_node_type": "Aggregate",
+      "shared_hit_blocks": 4195,
+      "shared_read_blocks": 28840
+    },
+    "Q2_branch_channel_summary": {
+      "stage": "post_index",
+      "planning_ms": 5.468,
+      "execution_ms": 838.128,
+      "root_node_type": "Aggregate",
+      "shared_hit_blocks": 4281,
+      "shared_read_blocks": 28808
+    },
+    "Q3_top_products_item_grain": {
+      "stage": "post_index",
+      "planning_ms": 13.796,
+      "execution_ms": 1456.467,
+      "root_node_type": "Limit",
+      "shared_hit_blocks": 35444,
+      "shared_read_blocks": 28712
+    },
+    "Q4_single_customer_order_history": {
+      "stage": "post_index",
+      "planning_ms": 14.301,
+      "execution_ms": 2.414,
+      "root_node_type": "Limit",
+      "shared_hit_blocks": 100,
+      "shared_read_blocks": 28
+    },
+    "Q5_order_status_trail_lookup": {
+      "stage": "post_index",
+      "planning_ms": 5.412,
+      "execution_ms": 0.26,
+      "root_node_type": "Index Scan",
+      "shared_hit_blocks": 0,
+      "shared_read_blocks": 4
+    }
+  },
+  "post_index_storage": {
+    "database_size_bytes": 2877748915,
+    "database_size_mib": 2744.44,
+    "database_size_pretty": "2744 MB",
+    "total_raw_heap_mib": 1885.8,
+    "total_raw_index_mib": 848.36,
+    "tables": [
+      {
+        "table_name": "order_status_history",
+        "table_mib": 862.5,
+        "index_mib": 337.35,
+        "total_mib": 1200.09,
+        "total_pretty": "1200 MB"
+      },
+      {
+        "table_name": "orders",
+        "table_mib": 258.06,
+        "index_mib": 161.13,
+        "total_mib": 419.3,
+        "total_pretty": "419 MB"
+      },
+      {
+        "table_name": "order_items",
+        "table_mib": 242.81,
+        "index_mib": 108.62,
+        "total_mib": 351.53,
+        "total_pretty": "352 MB"
+      },
+      {
+        "table_name": "delivery_tracking",
+        "table_mib": 159.31,
+        "index_mib": 84.99,
+        "total_mib": 244.38,
+        "total_pretty": "244 MB"
+      },
+      {
+        "table_name": "payments",
+        "table_mib": 118.75,
+        "index_mib": 75.72,
+        "total_mib": 194.52,
+        "total_pretty": "195 MB"
+      },
+      {
+        "table_name": "deliveries",
+        "table_mib": 100.12,
+        "index_mib": 27.29,
+        "total_mib": 127.47,
+        "total_pretty": "127 MB"
+      },
+      {
+        "table_name": "reviews",
+        "table_mib": 87.44,
+        "index_mib": 36.02,
+        "total_mib": 123.51,
+        "total_pretty": "124 MB"
+      },
+      {
+        "table_name": "coupon_redemptions",
+        "table_mib": 37.31,
+        "index_mib": 11.53,
+        "total_mib": 48.88,
+        "total_pretty": "49 MB"
+      },
+      {
+        "table_name": "notifications",
+        "table_mib": 10.19,
+        "index_mib": 1.59,
+        "total_mib": 11.82,
+        "total_pretty": "12 MB"
+      },
+      {
+        "table_name": "activity_logs",
+        "table_mib": 2.94,
+        "index_mib": 1.28,
+        "total_mib": 4.26,
+        "total_pretty": "4360 kB"
+      },
+      {
+        "table_name": "customer_addresses",
+        "table_mib": 1.69,
+        "index_mib": 0.16,
+        "total_mib": 1.88,
+        "total_pretty": "1928 kB"
+      },
+      {
+        "table_name": "customers",
+        "table_mib": 1.12,
+        "index_mib": 0.72,
+        "total_mib": 1.88,
+        "total_pretty": "1920 kB"
+      },
+      {
+        "table_name": "favorites",
+        "table_mib": 1.19,
+        "index_mib": 0.47,
+        "total_mib": 1.69,
+        "total_pretty": "1728 kB"
+      },
+      {
+        "table_name": "loyalty_transactions",
+        "table_mib": 0.68,
+        "index_mib": 0.3,
+        "total_mib": 1.02,
+        "total_pretty": "1040 kB"
+      },
+      {
+        "table_name": "ticket_messages",
+        "table_mib": 0.77,
+        "index_mib": 0.13,
+        "total_mib": 0.94,
+        "total_pretty": "960 kB"
+      },
+      {
+        "table_name": "support_tickets",
+        "table_mib": 0.45,
+        "index_mib": 0.2,
+        "total_mib": 0.69,
+        "total_pretty": "704 kB"
+      },
+      {
+        "table_name": "referrals",
+        "table_mib": 0.2,
+        "index_mib": 0.11,
+        "total_mib": 0.34,
+        "total_pretty": "352 kB"
+      },
+      {
+        "table_name": "dining_tables",
+        "table_mib": 0.01,
+        "index_mib": 0.05,
+        "total_mib": 0.06,
+        "total_pretty": "64 kB"
+      },
+      {
+        "table_name": "auth_tokens",
+        "table_mib": 0.01,
+        "index_mib": 0.05,
+        "total_mib": 0.06,
+        "total_pretty": "64 kB"
+      },
+      {
+        "table_name": "stock_movements",
+        "table_mib": 0.01,
+        "index_mib": 0.05,
+        "total_mib": 0.06,
+        "total_pretty": "64 kB"
+      },
+      {
+        "table_name": "purchase_orders",
+        "table_mib": 0.01,
+        "index_mib": 0.03,
+        "total_mib": 0.05,
+        "total_pretty": "48 kB"
+      },
+      {
+        "table_name": "users",
+        "table_mib": 0.01,
+        "index_mib": 0.03,
+        "total_mib": 0.05,
+        "total_pretty": "48 kB"
+      },
+      {
+        "table_name": "delivery_personnel",
+        "table_mib": 0.01,
+        "index_mib": 0.03,
+        "total_mib": 0.05,
+        "total_pretty": "48 kB"
+      },
+      {
+        "table_name": "otp_verifications",
+        "table_mib": 0.01,
+        "index_mib": 0.03,
+        "total_mib": 0.05,
+        "total_pretty": "48 kB"
+      },
+      {
+        "table_name": "carts",
+        "table_mib": 0.01,
+        "index_mib": 0.03,
+        "total_mib": 0.05,
+        "total_pretty": "48 kB"
+      },
+      {
+        "table_name": "cart_items",
+        "table_mib": 0.01,
+        "index_mib": 0.03,
+        "total_mib": 0.05,
+        "total_pretty": "48 kB"
+      },
+      {
+        "table_name": "product_promotions",
+        "table_mib": 0.01,
+        "index_mib": 0.03,
+        "total_mib": 0.05,
+        "total_pretty": "48 kB"
+      },
+      {
+        "table_name": "coupons",
+        "table_mib": 0.01,
+        "index_mib": 0.03,
+        "total_mib": 0.05,
+        "total_pretty": "48 kB"
+      },
+      {
+        "table_name": "product_ingredients",
+        "table_mib": 0.01,
+        "index_mib": 0.03,
+        "total_mib": 0.05,
+        "total_pretty": "48 kB"
+      },
+      {
+        "table_name": "operating_hours",
+        "table_mib": 0.01,
+        "index_mib": 0.03,
+        "total_mib": 0.05,
+        "total_pretty": "48 kB"
+      },
+      {
+        "table_name": "password_resets",
+        "table_mib": 0.01,
+        "index_mib": 0.03,
+        "total_mib": 0.05,
+        "total_pretty": "48 kB"
+      },
+      {
+        "table_name": "settings",
+        "table_mib": 0.01,
+        "index_mib": 0.03,
+        "total_mib": 0.05,
+        "total_pretty": "48 kB"
+      },
+      {
+        "table_name": "categories",
+        "table_mib": 0.01,
+        "index_mib": 0.02,
+        "total_mib": 0.03,
+        "total_pretty": "32 kB"
+      },
+      {
+        "table_name": "ingredients",
+        "table_mib": 0.01,
+        "index_mib": 0.02,
+        "total_mib": 0.03,
+        "total_pretty": "32 kB"
+      },
+      {
+        "table_name": "purchase_order_items",
+        "table_mib": 0.01,
+        "index_mib": 0.02,
+        "total_mib": 0.03,
+        "total_pretty": "32 kB"
+      },
+      {
+        "table_name": "promotions",
+        "table_mib": 0.01,
+        "index_mib": 0.02,
+        "total_mib": 0.03,
+        "total_pretty": "32 kB"
+      },
+      {
+        "table_name": "holidays",
+        "table_mib": 0.01,
+        "index_mib": 0.02,
+        "total_mib": 0.03,
+        "total_pretty": "32 kB"
+      },
+      {
+        "table_name": "suppliers",
+        "table_mib": 0.01,
+        "index_mib": 0.02,
+        "total_mib": 0.03,
+        "total_pretty": "32 kB"
+      },
+      {
+        "table_name": "delivery_zones",
+        "table_mib": 0.01,
+        "index_mib": 0.02,
+        "total_mib": 0.03,
+        "total_pretty": "32 kB"
+      },
+      {
+        "table_name": "branches",
+        "table_mib": 0.01,
+        "index_mib": 0.02,
+        "total_mib": 0.03,
+        "total_pretty": "32 kB"
+      },
+      {
+        "table_name": "banners",
+        "table_mib": 0.01,
+        "index_mib": 0.02,
+        "total_mib": 0.03,
+        "total_pretty": "32 kB"
+      },
+      {
+        "table_name": "refunds",
+        "table_mib": 0.01,
+        "index_mib": 0.02,
+        "total_mib": 0.03,
+        "total_pretty": "32 kB"
+      },
+      {
+        "table_name": "products",
+        "table_mib": 0.01,
+        "index_mib": 0.02,
+        "total_mib": 0.03,
+        "total_pretty": "32 kB"
+      },
+      {
+        "table_name": "product_images",
+        "table_mib": 0.01,
+        "index_mib": 0.02,
+        "total_mib": 0.03,
+        "total_pretty": "32 kB"
+      }
+    ]
+  }
+}

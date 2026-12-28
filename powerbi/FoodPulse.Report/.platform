@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "FoodPulse"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "04ae8c1e-9873-46e6-b530-f2e796e273b1"
+  }
+}

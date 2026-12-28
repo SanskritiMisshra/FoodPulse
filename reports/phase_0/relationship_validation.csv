@@ -1,0 +1,67 @@
+relationship_type,parent_table,parent_key,child_table,child_key,on_delete,parent_total_keys,parent_matched_keys,parent_without_children,child_total_rows,child_non_null_rows,child_null_rows,matched_rows,orphan_rows,referential_integrity_pct,observed_cardinality,max_children_per_parent,result
+declared_fk (inline),users,id,activity_logs,user_id,SET NULL,20,10.0,10.0,15010,15010,0,15010,0,100.0,1:N (max=3078),3078.0,PASS
+declared_fk (inline),branches,id,banners,branch_id,SET NULL,3,1.0,2.0,5,1,4,1,0,100.0,1:1 (or 1:0..1),1.0,PASS
+declared_fk (inline),carts,id,cart_items,cart_id,CASCADE,25,25.0,0.0,45,45,0,45,0,100.0,1:N (max=3),3.0,PASS
+declared_fk (inline),products,id,cart_items,product_id,CASCADE,20,18.0,2.0,45,45,0,45,0,100.0,1:N (max=5),5.0,PASS
+declared_fk (inline),customers,id,carts,customer_id,CASCADE,5000,25.0,4975.0,25,25,0,25,0,100.0,1:1 (or 1:0..1),1.0,PASS
+declared_fk (inline),coupons,id,coupon_redemptions,coupon_id,CASCADE,6,6.0,0.0,386527,386527,0,386527,0,100.0,1:N (max=64781),64781.0,PASS
+declared_fk (inline),customers,id,coupon_redemptions,customer_id,CASCADE,5000,5000.0,0.0,386527,386527,0,386527,0,100.0,1:N (max=109),109.0,PASS
+declared_fk (inline),orders,id,coupon_redemptions,order_id,CASCADE,1000000,386527.0,613473.0,386527,386527,0,386527,0,100.0,1:1 (or 1:0..1),1.0,PASS
+declared_fk (inline),customers,id,customer_addresses,customer_id,CASCADE,5000,5000.0,0.0,6627,6627,0,6627,0,100.0,1:N (max=2),2.0,PASS
+declared_fk (inline),delivery_zones,id,customer_addresses,zone_id,SET NULL,5,5.0,0.0,6627,6627,0,6627,0,100.0,1:N (max=1423),1423.0,PASS
+declared_fk (inline),customers,id,customers,referred_by,SET NULL,5000,1145.0,3855.0,5000,1486,3514,1486,0,100.0,1:N (max=5),5.0,PASS
+declared_fk (inline),orders,id,deliveries,order_id,CASCADE,1000000,550245.0,449755.0,550245,550245,0,550245,0,100.0,1:1 (or 1:0..1),1.0,PASS
+declared_fk (inline),delivery_personnel,id,deliveries,delivery_person_id,SET NULL,6,6.0,0.0,550245,550245,0,550245,0,100.0,1:N (max=92326),92326.0,PASS
+declared_fk (inline),users,id,delivery_personnel,user_id,CASCADE,20,6.0,14.0,6,6,0,6,0,100.0,1:1 (or 1:0..1),1.0,PASS
+declared_fk (inline),deliveries,id,delivery_tracking,delivery_id,CASCADE,550245,550245.0,0.0,1650735,1650735,0,1650735,0,100.0,1:N (max=3),3.0,PASS
+declared_fk (inline),branches,id,dining_tables,branch_id,CASCADE,3,3.0,0.0,30,30,0,30,0,100.0,1:N (max=10),10.0,PASS
+declared_fk (inline),customers,id,favorites,customer_id,CASCADE,5000,4408.0,592.0,10000,10000,0,10000,0,100.0,1:N (max=8),8.0,PASS
+declared_fk (inline),products,id,favorites,product_id,CASCADE,20,20.0,0.0,10000,10000,0,10000,0,100.0,1:N (max=529),529.0,PASS
+declared_fk (inline),branches,id,holidays,branch_id,CASCADE,3,3.0,0.0,9,9,0,9,0,100.0,1:N (max=3),3.0,PASS
+declared_fk (inline),customers,id,loyalty_transactions,customer_id,CASCADE,5000,5000.0,0.0,5000,5000,0,5000,0,100.0,1:1 (or 1:0..1),1.0,PASS
+declared_fk (alter_table),orders,id,loyalty_transactions,order_id,SET NULL,1000000,0.0,1000000.0,5000,0,5000,0,0,100.0,empty_or_all_null,0.0,PASS
+declared_fk (inline),orders,id,notifications,order_id,SET NULL,1000000,50000.0,950000.0,50030,50000,30,50000,0,100.0,1:1 (or 1:0..1),1.0,PASS
+declared_fk (inline),branches,id,operating_hours,branch_id,CASCADE,3,3.0,0.0,21,21,0,21,0,100.0,1:N (max=7),7.0,PASS
+declared_fk (inline),orders,id,order_items,order_id,CASCADE,1000000,1000000.0,0.0,2498660,2498660,0,2498660,0,100.0,1:N (max=4),4.0,PASS
+declared_fk (inline),products,id,order_items,product_id,,20,20.0,0.0,2498660,2498660,0,2498660,0,100.0,1:N (max=125359),125359.0,PASS
+declared_fk (inline),orders,id,order_status_history,order_id,CASCADE,1000000,1000000.0,0.0,6550136,6550136,0,6550136,0,100.0,1:N (max=7),7.0,PASS
+declared_fk (inline),users,id,order_status_history,changed_by,SET NULL,20,9.0,11.0,6550136,6550136,0,6550136,0,100.0,1:N (max=729272),729272.0,PASS
+declared_fk (inline),customers,id,orders,customer_id,SET NULL,5000,5000.0,0.0,1000000,1000000,0,1000000,0,100.0,1:N (max=257),257.0,PASS
+declared_fk (inline),branches,id,orders,branch_id,,3,3.0,0.0,1000000,1000000,0,1000000,0,100.0,1:N (max=333872),333872.0,PASS
+declared_fk (inline),dining_tables,id,orders,table_id,SET NULL,30,30.0,0.0,1000000,449736,550264,449736,0,100.0,1:N (max=15202),15202.0,PASS
+declared_fk (inline),customer_addresses,id,orders,address_id,SET NULL,6627,6627.0,0.0,1000000,550264,449736,550264,0,100.0,1:N (max=145),145.0,PASS
+declared_fk (inline),coupons,id,orders,coupon_id,SET NULL,6,6.0,0.0,1000000,386527,613473,386527,0,100.0,1:N (max=64781),64781.0,PASS
+declared_fk (inline),customers,id,otp_verifications,customer_id,CASCADE,5000,30.0,4970.0,30,30,0,30,0,100.0,1:1 (or 1:0..1),1.0,PASS
+declared_fk (inline),orders,id,payments,order_id,CASCADE,1000000,1000000.0,0.0,1000000,1000000,0,1000000,0,100.0,1:1 (or 1:0..1),1.0,PASS
+declared_fk (inline),products,id,product_images,product_id,CASCADE,20,20.0,0.0,30,30,0,30,0,100.0,1:N (max=2),2.0,PASS
+declared_fk (inline),products,id,product_ingredients,product_id,CASCADE,20,20.0,0.0,54,54,0,54,0,100.0,1:N (max=4),4.0,PASS
+declared_fk (inline),ingredients,id,product_ingredients,ingredient_id,CASCADE,20,20.0,0.0,54,54,0,54,0,100.0,1:N (max=8),8.0,PASS
+declared_fk (inline),products,id,product_promotions,product_id,CASCADE,20,12.0,8.0,13,13,0,13,0,100.0,1:N (max=2),2.0,PASS
+declared_fk (inline),promotions,id,product_promotions,promotion_id,CASCADE,5,4.0,1.0,13,13,0,13,0,100.0,1:N (max=4),4.0,PASS
+declared_fk (inline),categories,id,products,category_id,CASCADE,5,5.0,0.0,20,20,0,20,0,100.0,1:N (max=4),4.0,PASS
+declared_fk (inline),purchase_orders,id,purchase_order_items,purchase_order_id,CASCADE,15,15.0,0.0,47,47,0,47,0,100.0,1:N (max=4),4.0,PASS
+declared_fk (inline),ingredients,id,purchase_order_items,ingredient_id,,20,20.0,0.0,47,47,0,47,0,100.0,1:N (max=6),6.0,PASS
+declared_fk (inline),suppliers,id,purchase_orders,supplier_id,,5,5.0,0.0,15,15,0,15,0,100.0,1:N (max=5),5.0,PASS
+declared_fk (inline),branches,id,purchase_orders,branch_id,,3,3.0,0.0,15,15,0,15,0,100.0,1:N (max=6),6.0,PASS
+declared_fk (inline),customers,id,referrals,referrer_id,CASCADE,5000,1145.0,3855.0,1486,1486,0,1486,0,100.0,1:N (max=5),5.0,PASS
+declared_fk (inline),customers,id,referrals,referred_id,CASCADE,5000,1486.0,3514.0,1486,1486,0,1486,0,100.0,1:1 (or 1:0..1),1.0,PASS
+declared_fk (inline),orders,id,refunds,order_id,CASCADE,1000000,10.0,999990.0,10,10,0,10,0,100.0,1:1 (or 1:0..1),1.0,PASS
+declared_fk (inline),payments,id,refunds,payment_id,CASCADE,1000000,10.0,999990.0,10,10,0,10,0,100.0,1:1 (or 1:0..1),1.0,PASS
+declared_fk (inline),users,id,refunds,processed_by,SET NULL,20,1.0,19.0,10,10,0,10,0,100.0,1:N (max=10),10.0,PASS
+declared_fk (inline),customers,id,reviews,customer_id,CASCADE,5000,5000.0,0.0,748743,748743,0,748743,0,100.0,1:N (max=209),209.0,PASS
+declared_fk (inline),products,id,reviews,product_id,CASCADE,20,20.0,0.0,748743,748743,0,748743,0,100.0,1:N (max=37729),37729.0,PASS
+declared_fk (alter_table),orders,id,reviews,order_id,SET NULL,1000000,556034.0,443966.0,748743,748743,0,748743,0,100.0,1:N (max=4),4.0,PASS
+declared_fk (inline),ingredients,id,stock_movements,ingredient_id,,20,20.0,0.0,46,46,0,46,0,100.0,1:N (max=5),5.0,PASS
+declared_fk (inline),branches,id,stock_movements,branch_id,,3,3.0,0.0,46,46,0,46,0,100.0,1:N (max=27),27.0,PASS
+declared_fk (inline),users,id,stock_movements,created_by,SET NULL,20,1.0,19.0,46,46,0,46,0,100.0,1:N (max=46),46.0,PASS
+declared_fk (inline),customers,id,support_tickets,customer_id,CASCADE,5000,2217.0,2783.0,3000,3000,0,3000,0,100.0,1:N (max=5),5.0,PASS
+declared_fk (inline),users,id,support_tickets,assigned_to,SET NULL,20,5.0,15.0,3000,2218,782,2218,0,100.0,1:N (max=486),486.0,PASS
+declared_fk (alter_table),orders,id,support_tickets,order_id,SET NULL,1000000,0.0,1000000.0,3000,0,3000,0,0,100.0,empty_or_all_null,0.0,PASS
+declared_fk (inline),support_tickets,id,ticket_messages,ticket_id,CASCADE,3000,3000.0,0.0,5218,5218,0,5218,0,100.0,1:N (max=2),2.0,PASS
+declared_fk (inline),branches,id,users,branch_id,SET NULL,3,3.0,0.0,20,18,2,18,0,100.0,1:N (max=6),6.0,PASS
+polymorphic_inferred (tokenable_type=customer),customers,id,auth_tokens,tokenable_id,,5000,,,30,30,0,30,0,100.0,polymorphic,,PASS
+polymorphic_inferred (tokenable_type=user),users,id,auth_tokens,tokenable_id,,20,,,20,20,0,20,0,100.0,polymorphic,,PASS
+polymorphic_inferred (sender_type=customer),customers,id,ticket_messages,sender_id,,5000,,,3000,3000,0,3000,0,100.0,polymorphic,,PASS
+polymorphic_inferred (sender_type=staff),users,id,ticket_messages,sender_id,,20,,,2218,2218,0,2218,0,100.0,polymorphic,,PASS
+polymorphic_inferred (recipient_type=customer),customers,id,notifications,recipient_id,,5000,,,50030,50030,0,50030,0,100.0,polymorphic,,PASS
+polymorphic_inferred (reference_type=purchase),purchase_orders,id,stock_movements,reference_id,,15,,,26,26,0,26,0,100.0,polymorphic,,PASS

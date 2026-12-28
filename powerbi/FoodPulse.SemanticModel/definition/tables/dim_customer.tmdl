@@ -1,0 +1,149 @@
+table dim_customer
+	lineageTag: 51988611-fb65-584a-b696-379b9ba932cd
+
+	column customer_sk
+		dataType: int64
+		isHidden
+		isKey
+		lineageTag: f3fbb413-9dc4-588d-9a3e-03aa7c4cefb9
+		summarizeBy: none
+		sourceColumn: customer_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_code
+		dataType: string
+		lineageTag: 57e318f4-93d4-5e50-8007-ec24ca05878d
+		summarizeBy: none
+		sourceColumn: customer_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column phone_verified
+		dataType: boolean
+		lineageTag: 45b3bc90-ff90-57f2-92be-8f302fea0598
+		summarizeBy: none
+		sourceColumn: phone_verified
+
+		annotation SummarizationSetBy = Automatic
+
+	column email_verified
+		dataType: boolean
+		lineageTag: c92af7e3-ab3c-597e-9e41-4de443b5f7d0
+		summarizeBy: none
+		sourceColumn: email_verified
+
+		annotation SummarizationSetBy = Automatic
+
+	column has_referrer
+		dataType: boolean
+		lineageTag: b4d80ba1-122f-54c3-b6a7-ca2e9e5fd494
+		summarizeBy: none
+		sourceColumn: has_referrer
+
+		annotation SummarizationSetBy = Automatic
+
+	column dq_orders_before_signup
+		dataType: boolean
+		lineageTag: ca3eb003-307d-5f57-ba88-30403890ae0d
+		summarizeBy: none
+		sourceColumn: dq_orders_before_signup
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_unknown_sentinel
+		dataType: boolean
+		isHidden
+		lineageTag: 5f67e3b1-5492-5f0f-b026-2d90cf77ba31
+		summarizeBy: none
+		sourceColumn: is_unknown_sentinel
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_bk
+		dataType: int64
+		formatString: 0
+		lineageTag: 5c8402b4-70d7-457f-b91d-cf4861a878d3
+		summarizeBy: sum
+		sourceColumn: customer_bk
+
+		annotation SummarizationSetBy = Automatic
+
+	column has_phone
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: af8f0cde-30e8-4706-a0d2-383fc8198764
+		summarizeBy: none
+		sourceColumn: has_phone
+
+		annotation SummarizationSetBy = Automatic
+
+	column has_email
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: ed99ca98-5eca-4b54-93f2-d8ba66459f64
+		summarizeBy: none
+		sourceColumn: has_email
+
+		annotation SummarizationSetBy = Automatic
+
+	column signup_date_raw
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: a516eb9e-8a4e-4ddd-a139-11c8790bd6bf
+		summarizeBy: none
+		sourceColumn: signup_date_raw
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column first_order_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 083cd12e-a23b-4f93-8162-cc915de47570
+		summarizeBy: none
+		sourceColumn: first_order_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column orders_before_signup_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 1975d265-b55d-498a-a2f6-5f8b85795320
+		summarizeBy: sum
+		sourceColumn: orders_before_signup_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column dq_stale_loyalty_balance
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: b9e3aae0-eb60-49a1-85c4-7a1874883e72
+		summarizeBy: none
+		sourceColumn: dq_stale_loyalty_balance
+
+		annotation SummarizationSetBy = Automatic
+
+	column _loaded_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: c2636f93-db96-4490-856b-125175d9b9f4
+		summarizeBy: none
+		sourceColumn: _loaded_at
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_customer = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "foodpulse"),
+				    Nav = Source{[Schema="analytics", Item="dim_customer"]}[Data]
+				in
+				    Nav
+
+	annotation PBI_ResultType = Table
+
